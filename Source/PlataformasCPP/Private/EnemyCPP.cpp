@@ -12,7 +12,7 @@
 AEnemyCPP::AEnemyCPP()
 {
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bCanEverTick = false;
 	
 	pawnSensing = CreateDefaultSubobject<UPawnSensingComponent>("PawnSensing");
 	
@@ -45,6 +45,32 @@ void AEnemyCPP::BeginPlay()
 	}
 }
 
+void AEnemyCPP::OnVerPawn(APawn* pawn)
+ {
+	if (death == true || isPunching == true)
+	{
+		return;
+	}
+	
+ 	AMyCharacterCPP* player = Cast<AMyCharacterCPP>(pawn);
+ 	
+	if (!IsValid(player) || player->death == true)
+	{
+		return;
+	}
+
+	Follow(player);
+ }
+
+void AEnemyCPP::Follow(AMyCharacterCPP* player)
+{
+	AAIController* aiController = Cast<AAIController>(GetController());
+	if (IsValid(aiController))
+	{
+		aiController->MoveToActor(player, 100.0f, false);
+	}
+}
+
 // Called every frame
 void AEnemyCPP::Tick(float DeltaTime)
 {
@@ -59,60 +85,59 @@ void AEnemyCPP::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 
 }
 
-void AEnemyCPP::OnVerPawn(APawn* pawn)
-{
-	AMyCharacterCPP* player = Cast<AMyCharacterCPP>(pawn);
-	
-	if (IsValid(player))
-	{
-		AAIController* aiController = Cast<AAIController>(GetController());
-		if (IsValid(aiController))
-		{
-			aiController->MoveToActor(pawn, 100);
-		}
-	}
-}
-
 void AEnemyCPP::OnMoveCompleted(FAIRequestID aiID, EPathFollowingResult::Type result)
 {
 	if (result == EPathFollowingResult::Success)
 	{
-		//GEngine->AddOnScreenDebugMessage(-1,5.f, FColor::Green,"Success");
-	}
-	else
-	{
-		//GEngine->AddOnScreenDebugMessage(-1,5.f, FColor::Green,"No he llegado");
+		Combat();
 	}
 }
 
-void AEnemyCPP::TakeDamage(float _damage)
-{	
-	life -= _damage;
-	if (life <= 0)
+void AEnemyCPP::Combat()
+{
+	if (death == true || isPunching == true)
 	{
-		death = true;
+		return;
 	}
-	else
+
+	isPunching = true;
+	hasHit = false;
+
+	float duration = 0.0f;
+	if (IsValid(punchEnemyMontage))
 	{
-		//hit
-		//PlayAnimMontage(hitEnemyMontage);
-		/*if (IsValid(hitEnemyMontage))
-		{
-			PlayAnimMontage(hitEnemyMontage);
-		}*/
+		duration = PlayAnimMontage(punchEnemyMontage);
 	}
-	
-	GEngine->AddOnScreenDebugMessage(-1,5.f, FColor::Magenta,"Enemy Daño");
+
+	if (IsValid(punchEnemySFX))
+	{
+		UGameplayStatics::PlaySoundAtLocation(this, punchEnemySFX, GetActorLocation());
+	}
+
+	GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemyCPP::EndPunch, duration + attackCooldown);
+}
+
+void AEnemyCPP::EndPunch()
+{
+	isPunching = false; 
 }
 
 void AEnemyCPP::OnPunchBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor,
 	UPrimitiveComponent* otherComponent, int otherBodyIndex, bool fromSweep, const FHitResult& sweepResult)
 {
+	if (isPunching == false || hasHit == true)
+	{
+		return;
+	}
+	
 	AMyCharacterCPP* player = Cast<AMyCharacterCPP>(otherActor);
 	if (IsValid(player))
 	{
 		player->TakeDamage(damage);
 	}
+	
+	hasHit = true;
+	player->TakeDamg(damage);
 }
 
 void AEnemyCPP::ActivateColliders()
@@ -126,3 +151,51 @@ void AEnemyCPP::DesactivateColliders()
 	punchLeftCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	punchRightCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
+
+void AEnemyCPP::TakeDamg(float _damage)
+{	
+	if (death == true)
+	{
+		return;
+	}
+	
+	DeactivateColliders(); 
+	life -= _damage;
+	
+	if (life <= 0)
+	{
+		death = true;
+
+		GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		
+		if (IsValid(hitEnemyMontage))
+		{
+			StopAnimMontage(hitEnemyMontage);
+		}
+		
+		if (IsValid(punchEnemyMontage))
+		{
+			StopAnimMontage(punchEnemyMontage);
+		}
+		
+		UGameplayStatics::PlaySoundAtLocation(this, enemyHurtSFX, GetActorLocation());
+
+		AAIController* aiController = Cast<AAIController>(GetController());
+		if (IsValid(aiController))
+		{
+			aiController->StopMovement();
+		}
+	}
+	else
+	{
+		//hit
+		if (IsValid(hitEnemyMontage))
+		{
+			PlayAnimMontage(hitEnemyMontage);
+		}
+	}
+}
+
+
+
+

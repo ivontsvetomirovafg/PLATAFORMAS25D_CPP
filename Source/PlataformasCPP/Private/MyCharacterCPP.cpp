@@ -14,6 +14,7 @@
 #include "MyGameInstance.h"
 #include "SubManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "GameFramework/SpringArmComponent.h"
 //#include "EnhancedLocalPlayerSubsystem.h"
 
 // Sets default values
@@ -21,8 +22,15 @@ AMyCharacterCPP::AMyCharacterCPP()
 {
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+
+	springArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
+	springArm->SetupAttachment(RootComponent);
+	springArm->TargetArmLength = 500.0f; 
+
 	Camera = CreateDefaultSubobject<UCameraComponent>("Camera"); //creas la cam
-	Camera->SetupAttachment(RootComponent); //esto le indica dónde queremos la cam. 
+	Camera->SetupAttachment(springArm, USpringArmComponent::SocketName); //esto le indica dónde queremos la cam. 
+	GetCharacterMovement()->bConstrainToPlane = true; //para el Plane Constrain del tick
+
 	
 	punchLeftCollider = CreateDefaultSubobject<USphereComponent>("Left punch");
 	punchRightCollider = CreateDefaultSubobject<USphereComponent>("Right punch");
@@ -33,6 +41,10 @@ AMyCharacterCPP::AMyCharacterCPP()
 	punchRightCollider->AttachToComponent(GetMesh(), attachmentRules,"RightHand");
 	punchLeftCollider->SetSphereRadius(20);
 	punchRightCollider->SetSphereRadius(20);
+
+	//para empezar desactivados
+	punchLeftCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	punchRightCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
 // Called when the game starts or when spawned
@@ -64,7 +76,6 @@ void AMyCharacterCPP::BeginPlay()
 		punchRightCollider->OnComponentBeginOverlap.AddDynamic(this, &AMyCharacterCPP::OnPunchBeginOverlap);
 	}
 	
-	//NUEVO
 	gameplayWidget = CreateWidget<UMyUserWidgetCPP>(playerController, myUserWidgetCPPClass);
 	if (IsValid(gameplayWidget))
 	{
@@ -86,6 +97,12 @@ void AMyCharacterCPP::Tick(float DeltaTime)
 	{
 		jumping = false;
 	}
+	//Revisar (update + movimiento giro)
+    springArm->SetWorldRotation(FRotator(0.0f, anguloCamino - 90.0f, 0.0f));
+
+    const FRotator pathRotation(0.0f, anguloCamino, 0.0f);
+    const FVector planeNormal = pathRotation.RotateVector(FVector::RightVector);
+    GetCharacterMovement()->SetPlaneConstraintNormal(planeNormal);
 }
 
 // Called to bind functionality to input
@@ -109,15 +126,25 @@ void AMyCharacterCPP::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 void AMyCharacterCPP::Move(const FInputActionValue& value)
 {
 	horizontal = value.Get<float>();
-	AddMovementInput(FVector(horizontal,0,0));
-	if (horizontal <0)
-	{
-		GetMesh()->SetRelativeRotation(FRotator(0,-270,0));
-	}
-	else if (horizontal > 0)
-	{
-		GetMesh()->SetRelativeRotation(FRotator(0,-90,0));
-	}
+    if (combo >= 1)
+    {
+        return;
+    }
+
+    // Make Rotator + Get Forward Vector
+    const FRotator pathRotation(0.0f, anguloCamino, 0.0f); 
+    const FVector pathDirection = pathRotation.Vector();
+
+    AddMovementInput(pathDirection * horizontal, speed);
+
+    if (horizontal < 0)
+    {
+        GetMesh()->SetRelativeRotation(FRotator(0.0f, anguloCamino - 270.0f, 0.0f));
+    }
+    else if (horizontal > 0)
+    {
+        GetMesh()->SetRelativeRotation(FRotator(0.0f, anguloCamino - 90.0f, 0.0f));
+    }
 }
 
 void AMyCharacterCPP::StopMove()
@@ -127,12 +154,17 @@ void AMyCharacterCPP::StopMove()
 
 void AMyCharacterCPP::Jumping(const FInputActionValue& value)
 {
-	if (combo<1)
+	if (combo >= 1 || !CanJump())
 	{
-		Jump();
-		jumping = true;
-		USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
-		
+		return;
+	}
+
+	Jump();
+	jumping = true;
+
+	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+	if (IsValid(audioManager) && IsValid(jumpSFX))
+	{
 		audioManager->PlaySound(jumpSFX);
 	}
 }
@@ -169,33 +201,54 @@ void AMyCharacterCPP::ContinueCombo()
 	{
 		return;
 	}
-	switch (combo)
+
+	if (combo <= currentPunch)
 	{
-		case 1:
 		combo = 0;
-			break;
-		
-		case 2:
-		PlayAnimMontage(punch2Montage);
-		GetWorld()->GetTimerManager().SetTimer(timer,this,&AMyCharacterCPP::ContinueCombo,
+		currentPunch = 0;
+		return;
+	}
+	currentPunch += 1;
+
+	switch (currentPunch)
+	{
+		if (IsValid(punch2Montage))
+		{
+			PlayAnimMontage(punch2Montage);
+			GetWorld()->GetTimerManager().SetTimer(timer,this,&AMyCharacterCPP::ContinueCombo,
 			punch2Montage->GetPlayLength());
+		}
+		else
+		{
+			combo = 0;
+			currentPunch = 0;
+		}
 			break;
 		
 		case 3:
-		PlayAnimMontage(punch3Montage);
-		GetWorld()->GetTimerManager().SetTimer(timer,this,&AMyCharacterCPP::ContinueCombo,
-			punch3Montage->GetPlayLength());
+		if (IsValid(punch3Montage))
+		{
+			PlayAnimMontage(punch3Montage);
+			GetWorld()->GetTimerManager().SetTimer(timer,this,&AMyCharacterCPP::ContinueCombo,
+				punch3Montage->GetPlayLength());
+		}
+		else
+		{
+			combo = 0;
+			currentPunch = 0;
+		}
 			break;
 		
 		default:
 		combo = 0;
+		currentPunch = 0;
 			break;
 	}
 }
 
 void AMyCharacterCPP::Pause(const FInputActionValue& value)
 {
-	
+	//pendiente
 }
 
 void AMyCharacterCPP::OnPunchBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor,
@@ -220,34 +273,57 @@ void AMyCharacterCPP::DeactivateColliders()
 	punchRightCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
-void AMyCharacterCPP::TakeDamage(float _damage)
+void AMyCharacterCPP::TakeDamg(float _damage)
 {
+	if (death == true)
+	{
+		return; 
+	}
+
 	UMyGameInstance* myGameInstance = Cast<UMyGameInstance>(GetGameInstance());
 	if (!IsValid(myGameInstance))
 	{
 		return;
 	}
 	myGameInstance->life -= _damage;
+	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+
+	if (IsValid(audioManager) && IsValid(hitSFX))
+	{
+    	audioManager->PlaySound(hitSFX);
+	}
+
+	GetWorld()->GetTimerManager().ClearTimer(timer);
+	combo = 0;
+	currentPunch = 0;
+	DeactivateColliders();
 	
 	APlayerController* playerController = Cast<APlayerController>(Controller);
-	DisableInput(playerController);
+	if (IsValid(playerController))
+	{
+		DisableInput(playerController);
+	}
 	
 	if (myGameInstance->life <= 0)
 	{
 		death = true;
 		//UI de gameOver
 	}
-	else
+	else if (IsValid(hitMontage))
 	{
 		//hit
 		PlayAnimMontage(hitMontage);
-		GetWorld()->GetTimerManager().SetTimer(timer,this,&AMyCharacterCPP::RecuperarInputs,
-	hitMontage->GetPlayLength());
+		GetWorld()->GetTimerManager().SetTimer(timer,this,&AMyCharacterCPP::RecuperarInputs, hitMontage->GetPlayLength());
 	}
-	
-	//Acceder a la UI y actualizar la barra de vida.
-	//NUEVO
-	gameplayWidget->UpdateLifeBar();
+	else
+	{
+		RecuperarInputs(); 
+	}
+
+	if (IsValid(gameplayWidget))
+	{
+		gameplayWidget->UpdateLifeBar();
+	}
 }
 
 void AMyCharacterCPP::RecuperarInputs()
@@ -264,6 +340,11 @@ void AMyCharacterCPP::GetCoin()
 		return;
 	}
 	myGameInstance->coleccionable ++;
+
+	if (IsValid(gameplayWidget))
+	{
+		gameplayWidget->UpdateCoinsText();
+	}
 }
 
 

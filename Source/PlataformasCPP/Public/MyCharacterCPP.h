@@ -8,6 +8,7 @@
 #include "MyCharacterCPP.generated.h"
 
 class UCameraComponent;
+class USpringArmComponent;
 class UInputMappingContext;
 class UInputAction;
 struct FInputActionValue;
@@ -28,21 +29,36 @@ protected:
 	virtual void BeginPlay() override;
 
 public:	
+	// VARIABLES //
 	int combo = 0;
-	bool jumping;
+	int currentPunch = 0; //para ver en qué golpe está
+	
+	bool jumping;		
+	bool death;
+	float horizontal; 
 	
 	UPROPERTY(EditAnywhere, Category = Variables)
-	float damage = 20;
+	float damage = 20;	
 	
-	bool die;
-	float horizontal; 
-	bool death;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Movement)
+	float anguloCamino = 0.0f; 
+                      
+	UPROPERTY(EditAnywhere, Category = Movement)
+	float speed = 1.0f; 
+	
+	// TIMERS //
 	FTimerHandle timer;
+	FTimerHandle timerHit; // recuperarse de un golpe
+	
 	FTimerHandle timerLifeBar;
 	FTimerHandle timerCoinsText;
 	
+	// COMPONENTES // 
 	UPROPERTY(EditAnywhere, Category = Components)
 	UCameraComponent* Camera;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components)
+	USpringArmComponent* springArm;
 	
 	UPROPERTY(EditAnywhere, Category = Components)
 	USphereComponent* punchLeftCollider;
@@ -50,6 +66,7 @@ public:
 	UPROPERTY(EditAnywhere, Category = Components)
 	USphereComponent* punchRightCollider;
 	
+	// INPUTS // 
 	UPROPERTY(EditAnywhere, Category = Input)
 	UInputMappingContext* mappingContext;
 	
@@ -65,6 +82,7 @@ public:
 	UPROPERTY(EditAnywhere, Category = Input)
 	UInputAction* pauseAction;
 	
+	// ANIMS // 
 	UPROPERTY(EditAnywhere, Category = Animations)
 	UAnimMontage* punch1Montage;
 	UPROPERTY(EditAnywhere, Category = Animations)
@@ -74,12 +92,14 @@ public:
 	UPROPERTY(EditAnywhere, Category = Animations)
 	UAnimMontage* hitMontage;
 	
+	// UI //
 	UPROPERTY(EditAnywhere, Category = UI)
 	TSubclassOf<UMyUserWidgetCPP> myUserWidgetCPPClass; //Esto coge una clase
 	
 	UPROPERTY(EditAnywhere, Category = UI)
 	UMyUserWidgetCPP* gameplayWidget; //Esto coge un objeto
 	
+	// AUDIO //
 	UPROPERTY(EditAnywhere, Category = Audio)
 	USoundBase* jumpSFX;
 	UPROPERTY(EditAnywhere, Category = Audio)
@@ -90,6 +110,7 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+	virtual void Landed(const FHitResult& Hit) override; //Al aterrizar
 	
 	void Move (const FInputActionValue& value);
 	void StopMove();
@@ -105,7 +126,7 @@ public:
 	
 	void ActivateColliders();
 	void DeactivateColliders();
-	void TakeDamage(float _damage);
+	void TakeDamg(float _damage);
 	void RecuperarInputs();
 	void GetCoin();
 };

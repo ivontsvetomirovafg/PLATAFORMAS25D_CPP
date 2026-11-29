@@ -6,6 +6,10 @@
 #include "GameFramework/Actor.h"
 #include "CoinCPP.generated.h"
 
+class USphereComponent;
+class UStaticMeshComponent;
+class USoundBase;
+
 UCLASS()
 class PLATAFORMASCPP_API ACoinCPP : public AActor
 {
@@ -23,8 +27,20 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components)
+	USphereComponent* collider;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components)
+	UStaticMeshComponent* mesh;
+	
+	// VARIABLES // 
+	UPROPERTY(EditAnywhere, Category = Variables)
+	float rotationSpeed = 90.0f; 
+
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* coinSFX;
+	
 	UFUNCTION()
 	void OnCoinBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor, 
 		UPrimitiveComponent* otherComponent, int otherBodyIndex, bool fromSweep, const FHitResult& sweepResult);
-
 };
