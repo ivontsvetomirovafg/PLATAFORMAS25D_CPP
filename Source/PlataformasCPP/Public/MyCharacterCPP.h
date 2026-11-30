@@ -33,6 +33,7 @@ public:
 	int combo = 0;
 	int currentPunch = 0; //para ver en qué golpe está
 	bool heavyPunching = false;
+	float maxLife = 100.0f;
 	
 	bool jumping;		
 	bool death;
@@ -139,5 +140,6 @@ public:
 	void TakeDamg(float _damage);
 	void RecuperarInputs();
 	void GetCoin();
+	void GetDiamond();
 };
 

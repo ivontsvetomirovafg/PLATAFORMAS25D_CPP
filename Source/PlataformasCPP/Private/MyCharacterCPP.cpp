@@ -378,6 +378,23 @@ void AMyCharacterCPP::GetCoin()
 		gameplayWidget->UpdateCoinsText();
 	}
 }
+void AMyCharacterCPP::GetDiamond()
+{
+	UMyGameInstance* myGameInstance = Cast<UMyGameInstance>(GetGameInstance());
+	if (!IsValid(myGameInstance))
+	{
+		return;
+	}
+
+	myGameInstance->life = maxLife;  
+	myGameInstance->coleccionable ++;  
+
+	if (IsValid(gameplayWidget))
+	{
+		gameplayWidget->UpdateLifeBar();    
+		gameplayWidget->UpdateDiamonds();  
+	}
+}
 
 
 

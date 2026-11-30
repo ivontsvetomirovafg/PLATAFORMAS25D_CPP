@@ -1,0 +1,70 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "Enemy2CPP.generated.h"
+
+UCLASS()
+class PLATAFORMASCPP_API AEnemy2CPP : public ACharacter
+{
+	GENERATED_BODY()
+
+public:
+	// Sets default values for this character's properties
+	AEnemy2CPP();
+
+protected:
+	// Called when the game starts or when spawned
+	virtual void BeginPlay() override;
+
+public:	
+	bool death = false;  
+	
+	float life = 100;
+	float damage = 10;
+	float horizontal; 
+	float attackCooldown = 1.0f;
+	
+	FTimerHandle timer;
+	
+	// COMPONENTES //
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components)
+	UPawnSensingComponent* pawnSensing;
+	
+	// ANIMS //
+	UPROPERTY(EditAnywhere, Category = Animations)
+	UAnimMontage* attackEnemyMontage;
+	UPROPERTY(EditAnywhere, Category = Animations)
+	UAnimMontage* hitEnemyMontage;
+	
+	// AUDIO //
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* attackEnemySFX; 
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* enemyDamageSFX;  
+	
+	// DETECTAR Y SEGUIR PLAYER //
+	UFUNCTION()
+	void OnVerPawn(APawn* pawn);
+	
+	UFUNCTION()
+	void OnMoveCompleted(FAIRequestID aiID, EPathFollowingResult::Type result);	
+	
+	void Follow(AMyCharacterCPP* player);
+	
+	void TakeDamg(float _damage);
+	
+	// Called every frame
+	virtual void Tick(float DeltaTime) override;
+	
+	// Called to bind functionality to input
+	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+	
+	// Called every frame
+	virtual void Tick(float DeltaTime) override;
+
+	// Called to bind functionality to input
+	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+};

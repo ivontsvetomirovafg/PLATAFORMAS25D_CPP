@@ -26,4 +26,5 @@ public:
 	
 	void UpdateLifeBar();
 	void UpdateCoinsText();
+	void UpdateDiamonds();
 };

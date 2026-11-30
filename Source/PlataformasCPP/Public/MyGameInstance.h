@@ -21,6 +21,8 @@ public:
 	float maxLife = 100;
 	UPROPERTY(EditAnywhere, Category = "PlayerParameters")
 	int coleccionable = 0;
+	UPROPERTY(EditAnywhere, Category = "PlayerParameters")
+	int diamantes = 0;
 	
 	//UFUNCTION(BlueprintCallable)
 	//virtual void Init() override; //Se ejecuta al iniciar el gameInstance
