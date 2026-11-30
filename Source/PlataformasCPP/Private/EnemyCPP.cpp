@@ -5,7 +5,9 @@
 
 #include "AIController.h"
 #include "MyCharacterCPP.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
+#include "Kismet/GameplayStatics.h"
 #include "Perception/PawnSensingComponent.h"
 
 // Sets default values
@@ -31,6 +33,7 @@ AEnemyCPP::AEnemyCPP()
 void AEnemyCPP::BeginPlay()
 {
 	Super::BeginPlay();
+	DesactivateColliders();
 	pawnSensing->OnSeePawn.AddDynamic(this, &AEnemyCPP::OnVerPawn);
 	
 	AAIController* aiController = Cast<AAIController>(GetController());
@@ -67,6 +70,7 @@ void AEnemyCPP::Follow(AMyCharacterCPP* player)
 	AAIController* aiController = Cast<AAIController>(GetController());
 	if (IsValid(aiController))
 	{
+		horizontal = 600.0f;
 		aiController->MoveToActor(player, 100.0f, false);
 	}
 }
@@ -89,6 +93,7 @@ void AEnemyCPP::OnMoveCompleted(FAIRequestID aiID, EPathFollowingResult::Type re
 {
 	if (result == EPathFollowingResult::Success)
 	{
+		horizontal = 0.0f;
 		Combat();
 	}
 }
@@ -133,11 +138,9 @@ void AEnemyCPP::OnPunchBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AA
 	AMyCharacterCPP* player = Cast<AMyCharacterCPP>(otherActor);
 	if (IsValid(player))
 	{
-		player->TakeDamage(damage);
+		player->TakeDamg(damage);	
+		hasHit = true;
 	}
-	
-	hasHit = true;
-	player->TakeDamg(damage);
 }
 
 void AEnemyCPP::ActivateColliders()
@@ -159,7 +162,7 @@ void AEnemyCPP::TakeDamg(float _damage)
 		return;
 	}
 	
-	DeactivateColliders(); 
+	DesactivateColliders(); 
 	life -= _damage;
 	
 	if (life <= 0)
@@ -178,7 +181,7 @@ void AEnemyCPP::TakeDamg(float _damage)
 			StopAnimMontage(punchEnemyMontage);
 		}
 		
-		UGameplayStatics::PlaySoundAtLocation(this, enemyHurtSFX, GetActorLocation());
+		UGameplayStatics::PlaySoundAtLocation(this, enemyDamageSFX, GetActorLocation());
 
 		AAIController* aiController = Cast<AAIController>(GetController());
 		if (IsValid(aiController))

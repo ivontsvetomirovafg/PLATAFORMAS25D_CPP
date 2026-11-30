@@ -32,6 +32,7 @@ public:
 	// VARIABLES //
 	int combo = 0;
 	int currentPunch = 0; //para ver en qué golpe está
+	bool heavyPunching = false;
 	
 	bool jumping;		
 	bool death;
@@ -66,6 +67,9 @@ public:
 	UPROPERTY(EditAnywhere, Category = Components)
 	USphereComponent* punchRightCollider;
 	
+	UPROPERTY(EditAnywhere, Category = Variables)
+	float heavyDamage = 5.0f;
+	
 	// INPUTS // 
 	UPROPERTY(EditAnywhere, Category = Input)
 	UInputMappingContext* mappingContext;
@@ -80,6 +84,9 @@ public:
 	UInputAction* punchAction;
 	
 	UPROPERTY(EditAnywhere, Category = Input)
+	UInputAction* heavyPunchAction;
+	
+	UPROPERTY(EditAnywhere, Category = Input)
 	UInputAction* pauseAction;
 	
 	// ANIMS // 
@@ -89,6 +96,8 @@ public:
 	UAnimMontage* punch2Montage;
 	UPROPERTY(EditAnywhere, Category = Animations)
 	UAnimMontage* punch3Montage;
+	UPROPERTY(EditAnywhere, Category = Animations)
+	UAnimMontage* heavyAttack;
 	UPROPERTY(EditAnywhere, Category = Animations)
 	UAnimMontage* hitMontage;
 	
@@ -110,14 +119,15 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-	virtual void Landed(const FHitResult& Hit) override; //Al aterrizar
 	
 	void Move (const FInputActionValue& value);
 	void StopMove();
 	void Jumping (const FInputActionValue& value);
 	void Punch (const FInputActionValue& value);
+	void HeavyPunch (const FInputActionValue& value);
 	void ContinueCombo();
 	void Pause (const FInputActionValue& value);
+	void EndHeavyPunch();
 	//void StopJumping (const FInputActionValue& value);
 	
 	UFUNCTION()

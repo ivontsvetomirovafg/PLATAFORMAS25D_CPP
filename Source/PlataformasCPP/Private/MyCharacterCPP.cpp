@@ -25,12 +25,11 @@ AMyCharacterCPP::AMyCharacterCPP()
 
 	springArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
 	springArm->SetupAttachment(RootComponent);
-	springArm->TargetArmLength = 500.0f; 
+	springArm->TargetArmLength = 600.0f; 
 
 	Camera = CreateDefaultSubobject<UCameraComponent>("Camera"); //creas la cam
 	Camera->SetupAttachment(springArm, USpringArmComponent::SocketName); //esto le indica dónde queremos la cam. 
 	GetCharacterMovement()->bConstrainToPlane = true; //para el Plane Constrain del tick
-
 	
 	punchLeftCollider = CreateDefaultSubobject<USphereComponent>("Left punch");
 	punchRightCollider = CreateDefaultSubobject<USphereComponent>("Right punch");
@@ -41,16 +40,14 @@ AMyCharacterCPP::AMyCharacterCPP()
 	punchRightCollider->AttachToComponent(GetMesh(), attachmentRules,"RightHand");
 	punchLeftCollider->SetSphereRadius(20);
 	punchRightCollider->SetSphereRadius(20);
-
-	//para empezar desactivados
-	punchLeftCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	punchRightCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
 // Called when the game starts or when spawned
 void AMyCharacterCPP::BeginPlay()
 {
 	Super::BeginPlay();
+	DeactivateColliders();
+	
 	APlayerController* playerController = Cast<APlayerController>(Controller);
 	if (!IsValid(playerController))
 	{
@@ -120,13 +117,14 @@ void AMyCharacterCPP::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 	enhancedComponent->BindAction(jumpAction, ETriggerEvent::Started, this, &AMyCharacterCPP::Jumping);
 	//enhancedComponent->BindAction(jumpAction, ETriggerEvent::Completed, this, &AMyCharacterCPP::StopJumping);
 	enhancedComponent->BindAction(punchAction, ETriggerEvent::Started, this, &AMyCharacterCPP::Punch);
+	enhancedComponent->BindAction(heavyPunchAction, ETriggerEvent::Started, this, &AMyCharacterCPP::HeavyPunch);
 	enhancedComponent->BindAction(pauseAction, ETriggerEvent::Started, this, &AMyCharacterCPP::Pause);
 }
 
 void AMyCharacterCPP::Move(const FInputActionValue& value)
 {
 	horizontal = value.Get<float>();
-    if (combo >= 1)
+    if (combo >= 1 || heavyPunching == true)
     {
         return;
     }
@@ -154,7 +152,7 @@ void AMyCharacterCPP::StopMove()
 
 void AMyCharacterCPP::Jumping(const FInputActionValue& value)
 {
-	if (combo >= 1 || !CanJump())
+	if (combo >= 1 || heavyPunching == true || !CanJump())
 	{
 		return;
 	}
@@ -177,7 +175,7 @@ void AMyCharacterCPP::Jumping(const FInputActionValue& value)
 
 void AMyCharacterCPP::Punch(const FInputActionValue& value)
 {
-	if (jumping == true)
+	if (jumping == true || heavyPunching == true)
 	{
 		return;
 	}
@@ -186,13 +184,31 @@ void AMyCharacterCPP::Punch(const FInputActionValue& value)
 		return;
 	}
 	combo += 1;
-	
 	if (combo == 1)
 	{
+		currentPunch = 1;
 		PlayAnimMontage(punch1Montage);
 		GetWorld()->GetTimerManager().SetTimer(timer,this,&AMyCharacterCPP::ContinueCombo, 
 			punch1Montage->GetPlayLength());
 	}
+}
+
+void AMyCharacterCPP::HeavyPunch(const FInputActionValue& value)
+{
+	if (jumping == true || combo >= 1 || heavyPunching == true || death == true)
+	{
+		return;
+	}
+	
+	if (!IsValid(heavyAttack))
+	{
+		return;
+	}
+
+	heavyPunching = true;
+	PlayAnimMontage(heavyAttack);
+	GetWorld()->GetTimerManager().SetTimer(timer, this, &AMyCharacterCPP::EndHeavyPunch,
+		heavyAttack->GetPlayLength());
 }
 
 void AMyCharacterCPP::ContinueCombo()
@@ -212,6 +228,7 @@ void AMyCharacterCPP::ContinueCombo()
 
 	switch (currentPunch)
 	{
+		case 2:
 		if (IsValid(punch2Montage))
 		{
 			PlayAnimMontage(punch2Montage);
@@ -240,35 +257,49 @@ void AMyCharacterCPP::ContinueCombo()
 			break;
 		
 		default:
-		combo = 0;
-		currentPunch = 0;
+			combo = 0;
+			currentPunch = 0;
 			break;
 	}
 }
 
 void AMyCharacterCPP::Pause(const FInputActionValue& value)
 {
-	//pendiente
+	//pausa
+}
+
+void AMyCharacterCPP::EndHeavyPunch()
+{
+	heavyPunching = false;
 }
 
 void AMyCharacterCPP::OnPunchBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor,
-	UPrimitiveComponent* otherComponent, int otherBodyIndex, bool fromSweep, const FHitResult& sweepResult)
+                                          UPrimitiveComponent* otherComponent, int otherBodyIndex, bool fromSweep, const FHitResult& sweepResult)
 {
 	AEnemyCPP* enemy = Cast<AEnemyCPP>(otherActor);
 	if (IsValid(enemy))
 	{
-		enemy->TakeDamage(damage);
+		float DamageTotal = damage;
+		if (heavyPunching == true)
+		{
+			DamageTotal += heavyDamage;
+		}
+		enemy->TakeDamg(DamageTotal);
 	}
 }
 
 void AMyCharacterCPP::ActivateColliders()
 {
+	GEngine->AddOnScreenDebugMessage(-1,10.0f,FColor::Green,TEXT("Collider Activado"));
+
 	punchLeftCollider->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	punchRightCollider->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 }
 
 void AMyCharacterCPP::DeactivateColliders()
 {
+	GEngine->AddOnScreenDebugMessage(-1,10.0f,FColor::Red,TEXT("Collider Desactivado"));
+
 	punchLeftCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	punchRightCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
@@ -288,14 +319,15 @@ void AMyCharacterCPP::TakeDamg(float _damage)
 	myGameInstance->life -= _damage;
 	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
 
-	if (IsValid(audioManager) && IsValid(hitSFX))
+	/*if (IsValid(audioManager) && IsValid(hitSFX))
 	{
     	audioManager->PlaySound(hitSFX);
-	}
+	}*/
 
 	GetWorld()->GetTimerManager().ClearTimer(timer);
 	combo = 0;
 	currentPunch = 0;
+	heavyPunching = false;
 	DeactivateColliders();
 	
 	APlayerController* playerController = Cast<APlayerController>(Controller);
