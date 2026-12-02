@@ -19,7 +19,8 @@ AEnemy2CPP::AEnemy2CPP()
 	manoDisparo = CreateDefaultSubobject<USphereComponent>("ManoDisparo");
 	pawnSensing = CreateDefaultSubobject<UPawnSensingComponent>("PawnSensing");
 	
-	//manoDisparo->AttachToComponent(GetMesh(), attachmentRules,"RightHand"); //corregir
+	manoDisparo->SetupAttachment(GetMesh(), "RightHand");
+	manoDisparo->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
 // Called when the game starts or when spawned
@@ -96,7 +97,12 @@ void AEnemy2CPP::Attack()
 
 void AEnemy2CPP::SpawnAttack()
 {
+	if (death == true)
+	{
+		return; 
+	}
 	ASpawnAttack* bolaInstanciada = GetWorld()-> SpawnActor <ASpawnAttack> (bolaAttack, manoDisparo->GetComponentLocation(), manoDisparo->GetComponentRotation());
+	GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemy2CPP::EndAttack, attackCooldown);
 }
 
 void AEnemy2CPP::EndAttack()

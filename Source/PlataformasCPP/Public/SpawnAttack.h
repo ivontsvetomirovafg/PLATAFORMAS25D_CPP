@@ -6,6 +6,9 @@
 #include "GameFramework/Actor.h"
 #include "SpawnAttack.generated.h"
 
+class UNiagaraComponent;
+class USphereComponent;
+
 UCLASS()
 class PLATAFORMASCPP_API ASpawnAttack : public AActor
 {
@@ -23,7 +26,12 @@ public:
 	float speed = 500;
 	float damage = 10;
 	bool lvl2 = false;
-	//añadir mesh bola
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components)
+	USphereComponent* collider;   
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components)
+	UNiagaraComponent* mesh; 
 	
 	UFUNCTION()
 	void OnDamageBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor, 

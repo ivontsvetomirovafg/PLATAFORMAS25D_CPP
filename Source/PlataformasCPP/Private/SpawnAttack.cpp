@@ -5,6 +5,8 @@
 
 #include "MyCharacterCPP.h"
 #include "Components/SceneComponent.h"
+#include "NiagaraComponent.h"
+#include "Components/SphereComponent.h"
 
 // Sets default values
 ASpawnAttack::ASpawnAttack()
@@ -13,6 +15,12 @@ ASpawnAttack::ASpawnAttack()
 	PrimaryActorTick.bCanEverTick = true;
 	
 	SetRootComponent(CreateDefaultSubobject<USceneComponent>("Root"));
+	
+	collider = CreateDefaultSubobject<USphereComponent>("Coll");
+	collider->SetupAttachment(root);
+
+	niagara = CreateDefaultSubobject<UNiagaraComponent>("Niagara");
+	niagara->SetupAttachment(root);
 }
 
 // Called when the game starts or when spawned
