@@ -22,7 +22,7 @@ void ATriggerCambioCamCPP::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	collider->OnComponentBeginOverlap.AddDynamic(this, &ATriggerCambioCamCPP::OnCoinBeginOverlap);
+	collider->OnComponentBeginOverlap.AddDynamic(this, &ATriggerCambioCamCPP::OnCamTriggerBeginOverlap);
 }
 
 // Called every frame

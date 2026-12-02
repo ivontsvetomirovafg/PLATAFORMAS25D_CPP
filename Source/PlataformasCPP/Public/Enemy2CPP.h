@@ -3,7 +3,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "MyCharacterCPP.h"
+#include "SpawnAttack.h"
 #include "GameFramework/Character.h"
+#include "Navigation/PathFollowingComponent.h"
+#include "Perception/PawnSensingComponent.h"
 #include "Enemy2CPP.generated.h"
 
 UCLASS()
@@ -25,13 +29,19 @@ public:
 	float life = 100;
 	float damage = 10;
 	float horizontal; 
-	float attackCooldown = 1.0f;
 	
+	bool attack;
+	float attackCooldown = 2.5f;
+	
+	UPROPERTY(EditAnywhere, Category = Components)
+	TSubclassOf<ASpawnAttack> bolaAttack;
 	FTimerHandle timer;
 	
 	// COMPONENTES //
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components)
 	UPawnSensingComponent* pawnSensing;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components)
+	USphereComponent* manoDisparo;
 	
 	// ANIMS //
 	UPROPERTY(EditAnywhere, Category = Animations)
@@ -54,17 +64,16 @@ public:
 	
 	void Follow(AMyCharacterCPP* player);
 	
+	// ATAQUE //
+	void Attack();
+	void SpawnAttack();
+	void EndAttack();
+	
 	void TakeDamg(float _damage);
 	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	
-	// Called to bind functionality to input
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-	
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
-
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 };

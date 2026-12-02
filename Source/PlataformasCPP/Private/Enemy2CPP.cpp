@@ -1,21 +1,150 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "Enemy2CPP.h"
+
+#include "AIController.h"
+#include "MyCharacterCPP.h"
+#include "SpawnAttack.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/SphereComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "Perception/PawnSensingComponent.h"
 
 // Sets default values
 AEnemy2CPP::AEnemy2CPP()
 {
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
-
+	
+	manoDisparo = CreateDefaultSubobject<USphereComponent>("ManoDisparo");
+	pawnSensing = CreateDefaultSubobject<UPawnSensingComponent>("PawnSensing");
+	
+	//manoDisparo->AttachToComponent(GetMesh(), attachmentRules,"RightHand"); //corregir
 }
 
 // Called when the game starts or when spawned
 void AEnemy2CPP::BeginPlay()
 {
 	Super::BeginPlay();
+	pawnSensing->OnSeePawn.AddDynamic(this, &AEnemy2CPP::OnVerPawn);
 	
+	AAIController* aiController = Cast<AAIController>(GetController());
+	if (IsValid(aiController))
+	{
+		aiController->ReceiveMoveCompleted.AddDynamic(this, &AEnemy2CPP::OnMoveCompleted);
+	}
+}
+
+void AEnemy2CPP::OnVerPawn(APawn* pawn)
+{
+	if (death == true || attack == true)
+	{
+		return;
+	}
+	
+	AMyCharacterCPP* player = Cast<AMyCharacterCPP>(pawn);
+ 	
+	if (!IsValid(player) || player->death == true)
+	{
+		return;
+	}
+
+	Follow(player);
+}
+
+void AEnemy2CPP::Follow(AMyCharacterCPP* player)
+{
+	AAIController* aiController = Cast<AAIController>(GetController());
+	if (IsValid(aiController))
+	{
+		horizontal = 600.0f;
+		aiController->MoveToActor(player, 100.0f, false);
+	}
+}
+
+void AEnemy2CPP::OnMoveCompleted(FAIRequestID aiID, EPathFollowingResult::Type result)
+{
+	if (result == EPathFollowingResult::Success)
+	{
+		horizontal = 0.0f;
+		Attack();
+	}
+}
+
+void AEnemy2CPP::Attack()
+{
+	if (death == true || attack == true)
+	{
+		return;
+	}
+
+	attack = true;
+	
+	float duration = 0.0f;
+	if (IsValid(attackEnemyMontage))
+	{
+		duration = PlayAnimMontage(attackEnemyMontage);
+	}
+	
+	if (IsValid(attackEnemySFX))
+	{
+		UGameplayStatics::PlaySoundAtLocation(this, attackEnemySFX, GetActorLocation());
+	}
+
+	GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemy2CPP::SpawnAttack, duration + attackCooldown);
+}
+
+void AEnemy2CPP::SpawnAttack()
+{
+	ASpawnAttack* bolaInstanciada = GetWorld()-> SpawnActor <ASpawnAttack> (bolaAttack, manoDisparo->GetComponentLocation(), manoDisparo->GetComponentRotation());
+}
+
+void AEnemy2CPP::EndAttack()
+{
+	attack = false;
+}
+
+void AEnemy2CPP::TakeDamg(float _damage)
+{
+	if (death == true)
+	{
+		return;
+	}
+	
+	life -= _damage;
+	
+	if (life <= 0)
+	{
+		death = true;
+
+		GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		
+		if (IsValid(hitEnemyMontage))
+		{
+			StopAnimMontage(hitEnemyMontage);
+		}
+		
+		if (IsValid(attackEnemyMontage))
+		{
+			StopAnimMontage(attackEnemyMontage);
+		}
+		
+		UGameplayStatics::PlaySoundAtLocation(this, enemyDamageSFX, GetActorLocation());
+
+		AAIController* aiController = Cast<AAIController>(GetController());
+		if (IsValid(aiController))
+		{
+			aiController->StopMovement();
+		}
+	}
+	else
+	{
+		//hit
+		if (IsValid(hitEnemyMontage))
+		{
+			PlayAnimMontage(hitEnemyMontage);
+		}
+	}
 }
 
 // Called every frame

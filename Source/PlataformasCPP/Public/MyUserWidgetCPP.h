@@ -24,6 +24,9 @@ public:
 	UPROPERTY(meta = (BindWidget))
 	UTextBlock* CoinsText;
 	
+	UPROPERTY(meta = (BindWidget))
+	UTextBlock* DiamondText;
+	
 	void UpdateLifeBar();
 	void UpdateCoinsText();
 	void UpdateDiamonds();

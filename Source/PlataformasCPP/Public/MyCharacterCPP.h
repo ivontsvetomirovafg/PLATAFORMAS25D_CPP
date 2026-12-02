@@ -104,7 +104,7 @@ public:
 	
 	// UI //
 	UPROPERTY(EditAnywhere, Category = UI)
-	TSubclassOf<UMyUserWidgetCPP> myUserWidgetCPPClass; //Esto coge una clase
+	TSubclassOf<UMyUserWidgetCPP> myUserWidgetCPPClass; //Esto es para un objeto que no existe en el mundo
 	
 	UPROPERTY(EditAnywhere, Category = UI)
 	UMyUserWidgetCPP* gameplayWidget; //Esto coge un objeto
