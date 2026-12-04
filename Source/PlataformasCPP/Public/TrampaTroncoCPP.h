@@ -3,11 +3,12 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "MyCharacterCPP.h"
 #include "GameFramework/Actor.h"
 #include "TrampaTroncoCPP.generated.h"
 
 class UStaticMeshComponent;
-class UBoxComponent;
+class UCapsuleComponent;
 class MyCharacterCPP;
 
 UCLASS()
@@ -28,15 +29,20 @@ public:
 	virtual void Tick(float DeltaTime) override;
 	
 	float alpha;
-	FVector  PosA;
-	FVector  PosB;
-	FVector  PosInicial;
+	FVector PosA;
+	FVector PosB;
+	FVector PosInicial;
+	float tronco;
+	float rotacionTronco;
 	FTimerHandle timerDesplazar;
+	
+	UPROPERTY()
+	AMyCharacterCPP* prota;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	UStaticMeshComponent* meshTronco;
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	UBoxComponent* colision;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components)
+	UCapsuleComponent* colision;
 	
 	UFUNCTION()
 	void TroncoBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor, 

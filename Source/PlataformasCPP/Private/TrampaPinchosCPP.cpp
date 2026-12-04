@@ -2,18 +2,22 @@
 
 
 #include "TrampaPinchosCPP.h"
+#include "Components/BoxComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "MyCharacterCPP.h"
 
 // Sets default values
 ATrampaPinchosCPP::ATrampaPinchosCPP()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
-
-	box = CreateDefaultSubobject<UBoxComponent>("Box");
-	SetRootComponent(box);
 	
 	staticMesh = CreateDefaultSubobject<UStaticMeshComponent>("StaticMesh");
-	staticMesh->SetupAttachment(box);
+	SetRootComponent(staticMesh); 
+
+	box = CreateDefaultSubobject<UBoxComponent>("Box");
+	box->SetupAttachment(staticMesh);
 }
 
 // Called when the game starts or when spawned
@@ -31,12 +35,7 @@ void ATrampaPinchosCPP::OnTrampaBeginOverlap(UPrimitiveComponent* overlappedCOmp
 	{
 		return;
 	}
-
-	if (otherComponent != player->GetCapsuleComponent())
-	{
-		return;
-	}
-
+	
 	player->TakeDamg(damage); 
 }
 

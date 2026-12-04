@@ -14,13 +14,11 @@ ASpawnAttack::ASpawnAttack()
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	
-	SetRootComponent(CreateDefaultSubobject<USceneComponent>("Root"));
-	
 	collider = CreateDefaultSubobject<USphereComponent>("Coll");
-	collider->SetupAttachment(root);
+	RootComponent = collider;   
 
-	niagara = CreateDefaultSubobject<UNiagaraComponent>("Niagara");
-	niagara->SetupAttachment(root);
+	mesh = CreateDefaultSubobject<UNiagaraComponent>("Niagara");
+	mesh->SetupAttachment(collider);   
 }
 
 // Called when the game starts or when spawned
