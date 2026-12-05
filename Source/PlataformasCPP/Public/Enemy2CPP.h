@@ -31,6 +31,8 @@ public:
 	float horizontal; 
 	
 	bool attack;
+	UPROPERTY(EditAnywhere)
+	float attackDelay = 0.5f;
 	float attackCooldown = 2.5f;
 	
 	UPROPERTY(EditAnywhere, Category = Components)

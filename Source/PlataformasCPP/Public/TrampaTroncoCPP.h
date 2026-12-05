@@ -9,7 +9,6 @@
 
 class UStaticMeshComponent;
 class UCapsuleComponent;
-class MyCharacterCPP;
 
 UCLASS()
 class PLATAFORMASCPP_API ATrampaTroncoCPP : public AActor
@@ -28,12 +27,21 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	
-	float alpha;
-	FVector PosA;
-	FVector PosB;
+	float alpha = 0.0f;
+	
+	UPROPERTY(EditAnywhere)
+	FVector PosA = FVector::ZeroVector;
+	UPROPERTY(EditAnywhere)
+	FVector PosB = FVector(0.0f, 300.0f, 0.0f);
 	FVector PosInicial;
-	float tronco;
-	float rotacionTronco;
+	
+	float tronco = 0.0f;
+	UPROPERTY(EditAnywhere)
+	float velocidad = 0.33f;
+	float rotacionTronco = 0.0f;
+	UPROPERTY(EditAnywhere)
+	float velocidadGiro = 90.0F;
+	
 	FTimerHandle timerDesplazar;
 	
 	UPROPERTY()

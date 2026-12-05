@@ -27,11 +27,13 @@ ATrampaTroncoCPP::ATrampaTroncoCPP()
 // Called when the game starts or when spawned
 void ATrampaTroncoCPP::BeginPlay()
 {
-	prota = Cast<AMyCharacterCPP>(UGameplayStatics::GetPlayerController(this, 0));
+	Super::BeginPlay();
+	
+	prota = Cast<AMyCharacterCPP>(UGameplayStatics::GetPlayerCharacter(this, 0));
 	colision->OnComponentBeginOverlap.AddDynamic(this, &ATrampaTroncoCPP::TroncoBeginOverlap);
 	
 	// ANIM TRONCO //
-	PosInicial = prota->GetActorLocation();
+	PosInicial = GetActorLocation(); 
 }
 
 // Called every frame
@@ -39,20 +41,30 @@ void ATrampaTroncoCPP::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 	
+	// Movimiento de A a B //
 	FVector posActual = PosInicial + PosA;
 	FVector posFinal = PosB + PosInicial; 
 	FVector nuevaPos = FMath::Lerp(posActual, posFinal, tronco);
-	
 	this->SetActorLocation(nuevaPos);
+	
+	tronco += DeltaTime * velocidad; 
+	if (tronco >= 1)
+	{
+		tronco = 1.0f;
+		velocidad = velocidad * -1.0f;
+	}
+	else if (tronco <= 0)
+	{
+		tronco = 0.0f;
+		velocidad = velocidad * -1.0f;  
+	}
+	
+	// Giro 360
+	rotacionTronco += DeltaTime * velocidadGiro;
+	
 	FRotator rotacion = this->GetActorRotation();
 	rotacion.Yaw = rotacionTronco;
 	this->SetActorRotation(rotacion);
-	
-	tronco += DeltaTime * 0.33f; //variable 0.33f --> 
-	if (tronco >= 3)
-	{
-		//bajarlo *-1 el 0.33f
-	}
 }
 
 void ATrampaTroncoCPP::TroncoBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor,

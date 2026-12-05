@@ -16,11 +16,14 @@ AEnemy2CPP::AEnemy2CPP()
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	
-	manoDisparo = CreateDefaultSubobject<USphereComponent>("ManoDisparo");
 	pawnSensing = CreateDefaultSubobject<UPawnSensingComponent>("PawnSensing");
 	
-	manoDisparo->SetupAttachment(GetMesh(), "RightHand");
+	manoDisparo = CreateDefaultSubobject<USphereComponent>("ManoDisparo");
+	const FAttachmentTransformRules attachmentRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget,
+	EAttachmentRule::SnapToTarget, EAttachmentRule::KeepWorld, false);
+	manoDisparo->AttachToComponent(GetMesh(), attachmentRules, "R_wrist_s");
 	manoDisparo->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	manoDisparo->SetSphereRadius(0.5);
 }
 
 // Called when the game starts or when spawned
@@ -59,7 +62,7 @@ void AEnemy2CPP::Follow(AMyCharacterCPP* player)
 	if (IsValid(aiController))
 	{
 		horizontal = 600.0f;
-		aiController->MoveToActor(player, 100.0f, false);
+		aiController->MoveToActor(player, 600.0f, false);
 	}
 }
 
@@ -92,7 +95,7 @@ void AEnemy2CPP::Attack()
 		UGameplayStatics::PlaySoundAtLocation(this, attackEnemySFX, GetActorLocation());
 	}
 
-	GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemy2CPP::SpawnAttack, duration + attackCooldown);
+	GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemy2CPP::SpawnAttack, attackDelay);
 }
 
 void AEnemy2CPP::SpawnAttack()
