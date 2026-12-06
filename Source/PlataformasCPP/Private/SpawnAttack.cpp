@@ -25,7 +25,7 @@ ASpawnAttack::ASpawnAttack()
 void ASpawnAttack::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	collider->OnComponentBeginOverlap.AddDynamic(this, &ASpawnAttack::OnDamageBeginOverlap);
 }
 
 // Called every frame
@@ -53,6 +53,7 @@ void ASpawnAttack::OnDamageBeginOverlap(UPrimitiveComponent* overlappedCOmponent
 	AMyCharacterCPP* player = Cast<AMyCharacterCPP>(otherActor);
 	if (IsValid(player))
 	{
-		player->TakeDamg(damage);	
+		player->TakeDamg(damage);
+		Destroy();	
 	}
 }

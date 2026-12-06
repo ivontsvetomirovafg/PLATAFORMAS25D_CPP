@@ -28,7 +28,7 @@ public:
 	
 	float life = 100;
 	float damage = 10;
-	float horizontal; 
+	float horizontalEnemy2; 
 	
 	bool attack;
 	UPROPERTY(EditAnywhere)

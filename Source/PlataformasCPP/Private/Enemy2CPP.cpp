@@ -61,7 +61,7 @@ void AEnemy2CPP::Follow(AMyCharacterCPP* player)
 	AAIController* aiController = Cast<AAIController>(GetController());
 	if (IsValid(aiController))
 	{
-		horizontal = 600.0f;
+		horizontalEnemy2 = 600.0f;
 		aiController->MoveToActor(player, 600.0f, false);
 	}
 }
@@ -70,7 +70,7 @@ void AEnemy2CPP::OnMoveCompleted(FAIRequestID aiID, EPathFollowingResult::Type r
 {
 	if (result == EPathFollowingResult::Success)
 	{
-		horizontal = 0.0f;
+		horizontalEnemy2 = 0.0f;
 		Attack();
 	}
 }

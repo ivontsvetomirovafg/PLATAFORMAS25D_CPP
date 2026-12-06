@@ -3,6 +3,7 @@
 
 #include "MyCharacterCPP.h"
 
+#include "Enemy2CPP.h"
 #include "EnemyCPP.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
@@ -276,15 +277,22 @@ void AMyCharacterCPP::EndHeavyPunch()
 void AMyCharacterCPP::OnPunchBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor,
                                           UPrimitiveComponent* otherComponent, int otherBodyIndex, bool fromSweep, const FHitResult& sweepResult)
 {
+	float DamageTotal = damage;
+	if (heavyPunching == true)
+	{
+		DamageTotal += heavyDamage;
+	}
+	
 	AEnemyCPP* enemy = Cast<AEnemyCPP>(otherActor);
 	if (IsValid(enemy))
 	{
-		float DamageTotal = damage;
-		if (heavyPunching == true)
-		{
-			DamageTotal += heavyDamage;
-		}
 		enemy->TakeDamg(DamageTotal);
+	}
+	
+	AEnemy2CPP* enemy2 = Cast<AEnemy2CPP>(otherActor);
+	if (IsValid(enemy2))
+	{
+		enemy2->TakeDamg(DamageTotal);
 	}
 }
 
