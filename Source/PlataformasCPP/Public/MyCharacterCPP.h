@@ -6,6 +6,7 @@
 #include "MyUserWidgetCPP.h"
 #include "GameFramework/Character.h"
 #include "MyCharacterCPP.generated.h"
+#include "MyGameInstanceCPP.h" 
 
 class UCameraComponent;
 class USpringArmComponent;
@@ -50,10 +51,13 @@ public:
 	
 	// TIMERS //
 	FTimerHandle timer;
-	FTimerHandle timerHit; // recuperarse de un golpe
+	FTimerHandle timerHit; 
+	FTimerHandle timerReiniciar;
 	
+	FTimerHandle timerLives;
 	FTimerHandle timerLifeBar;
 	FTimerHandle timerCoinsText;
+	FTimerHandle timerDiamonds;
 	
 	// COMPONENTES // 
 	UPROPERTY(EditAnywhere, Category = Components)
@@ -141,5 +145,6 @@ public:
 	void RecuperarInputs();
 	void GetCoin();
 	void GetDiamond();
+	void ReiniciarPartida(); 
 };
 

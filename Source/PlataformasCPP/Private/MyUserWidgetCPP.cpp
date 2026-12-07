@@ -35,3 +35,12 @@ void UMyUserWidgetCPP::UpdateDiamonds()
 		DiamondText->SetText(FText::AsNumber(gameInstance->diamantes)); //sumar diamante
 	}
 }
+
+void UMyUserWidgetCPP::UpdateLives()  
+{
+	UMyGameInstance* gameInstance = Cast<UMyGameInstance>(GetGameInstance());
+	if (IsValid(gameInstance))
+	{
+		textLives->SetText(FText::AsNumber(gameInstance->lives));
+	}
+}

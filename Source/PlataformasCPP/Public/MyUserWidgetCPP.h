@@ -22,6 +22,9 @@ public:
 	UProgressBar* LifeBar; //tiene que llamarse igual que tu barra de vida del canvas
 	
 	UPROPERTY(meta = (BindWidget))
+	UTextBlock* textLives;
+	
+	UPROPERTY(meta = (BindWidget))
 	UTextBlock* CoinsText;
 	
 	UPROPERTY(meta = (BindWidget))
@@ -30,4 +33,5 @@ public:
 	void UpdateLifeBar();
 	void UpdateCoinsText();
 	void UpdateDiamonds();
+	void UpdateLives();
 };

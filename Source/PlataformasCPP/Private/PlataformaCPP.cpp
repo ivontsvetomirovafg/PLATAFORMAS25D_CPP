@@ -12,6 +12,9 @@ APlataformaCPP::APlataformaCPP()
 	
 	meshPlataforma = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("meshPlataforma"));
 	SetRootComponent(meshPlataforma);
+
+	box = CreateDefaultSubobject<UBoxComponent>("Box");
+	box->SetupAttachment(meshPlataforma);
 }
 
 // Called when the game starts or when spawned

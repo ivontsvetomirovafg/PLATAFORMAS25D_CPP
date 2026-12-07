@@ -81,9 +81,13 @@ void AMyCharacterCPP::BeginPlay()
 		
 		GetWorld()->GetTimerManager().SetTimer(timerLifeBar, gameplayWidget, &UMyUserWidgetCPP::UpdateLifeBar, 0.2f);
 		GetWorld()->GetTimerManager().SetTimer(timerCoinsText, gameplayWidget, &UMyUserWidgetCPP::UpdateCoinsText, 0.2f);
-		
-		//gameplayWidget->UpdateLifeBar();
-		//gameplayWidget->UpdateCoinsText();
+		GetWorld()->GetTimerManager().SetTimer(timerDiamonds, gameplayWidget, &UMyUserWidgetCPP::UpdateDiamonds, 0.2f);
+		GetWorld()->GetTimerManager().SetTimer(timerLives, gameplayWidget, &UMyUserWidgetCPP::UpdateLives, 0.2f);   
+
+		gameplayWidget->UpdateLifeBar();
+		gameplayWidget->UpdateCoinsText();
+		gameplayWidget->UpdateDiamonds();
+		gameplayWidget->UpdateLives();
 	}
 }
 
@@ -316,60 +320,80 @@ void AMyCharacterCPP::TakeDamg(float _damage)
 {
 	if (death == true)
 	{
-		return; 
-	}
-
-	UMyGameInstance* myGameInstance = Cast<UMyGameInstance>(GetGameInstance());
-	if (!IsValid(myGameInstance))
-	{
 		return;
 	}
-	myGameInstance->life -= _damage;
-	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
-
-	/*if (IsValid(audioManager) && IsValid(hitSFX))
-	{
-    	audioManager->PlaySound(hitSFX);
-	}*/
 
 	GetWorld()->GetTimerManager().ClearTimer(timer);
 	combo = 0;
 	currentPunch = 0;
 	heavyPunching = false;
 	DeactivateColliders();
-	
-	APlayerController* playerController = Cast<APlayerController>(Controller);
-	if (IsValid(playerController))
+
+	UMyGameInstance* myGameInstance = Cast<UMyGameInstance>(GetGameInstance());
+	if (IsValid(myGameInstance))
 	{
-		DisableInput(playerController);
-	}
-	
-	if (myGameInstance->life <= 0)
-	{
-		death = true;
-		//UI de gameOver
-	}
-	else if (IsValid(hitMontage))
-	{
-		//hit
-		PlayAnimMontage(hitMontage);
-		GetWorld()->GetTimerManager().SetTimer(timer,this,&AMyCharacterCPP::RecuperarInputs, hitMontage->GetPlayLength());
-	}
-	else
-	{
-		RecuperarInputs(); 
+		myGameInstance->life -= _damage;
+
+		if (IsValid(gameplayWidget))
+		{
+			gameplayWidget->UpdateLifeBar();
+		}
+
+		if (myGameInstance->life <= 0)
+		{
+			death = true;
+			DisableInput(UGameplayStatics::GetPlayerController(this, 0));
+			myGameInstance->lives -= 1;
+			
+			if (IsValid(gameplayWidget))
+			{
+				gameplayWidget->UpdateLives();
+			}
+			
+			if (myGameInstance->lives <= 0)
+			{
+				// Game Over 
+			}
+			else
+			{
+				GetWorld()->GetTimerManager().SetTimer(timerReiniciar, this, &AMyCharacterCPP::ReiniciarPartida, 3.0f);
+			}
+		}
+		else if (IsValid(hitMontage))
+		{
+			PlayAnimMontage(hitMontage);
+			GetWorld()->GetTimerManager().SetTimer(timer, this, &AMyCharacterCPP::RecuperarInputs, hitMontage->GetPlayLength());
+		}
+		else
+		{
+			RecuperarInputs();
+		}
 	}
 
-	if (IsValid(gameplayWidget))
+	/*USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+	if (IsValid(audioManager) && IsValid(hitSFX))
 	{
-		gameplayWidget->UpdateLifeBar();
-	}
+		audioManager->PlaySound(hitSFX);
+	}*/
 }
 
 void AMyCharacterCPP::RecuperarInputs()
 {
 	APlayerController* playerController = Cast<APlayerController>(Controller);
 	EnableInput(playerController);
+}
+
+void AMyCharacterCPP::ReiniciarPartida()
+{
+	UMyGameInstance* myGameInstance = Cast<UMyGameInstance>(GetGameInstance());
+	if (IsValid(myGameInstance))
+	{
+		myGameInstance->life = 100.0f;  
+		death = false;
+
+		// Get Current Level Name + Open Level
+		UGameplayStatics::OpenLevel(this, FName(*UGameplayStatics::GetCurrentLevelName(this)));
+	}
 }
 
 void AMyCharacterCPP::GetCoin()

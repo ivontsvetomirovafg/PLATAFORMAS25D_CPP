@@ -17,6 +17,8 @@ class PLATAFORMASCPP_API UMyGameInstance : public UGameInstance
 public: 
 	UPROPERTY(EditAnywhere, Category = "PlayerParameters")
 	float life = 100;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int lives = 3; 
 	UPROPERTY(EditAnywhere, Category = "PlayerParameters")
 	float maxLife = 100;
 	UPROPERTY(EditAnywhere, Category = "PlayerParameters")
