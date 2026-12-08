@@ -348,7 +348,7 @@ void AMyCharacterCPP::TakeDamg(float _damage)
 			
 			if (myGameInstance->lives <= 0)
 			{
-				// Game Over 
+				GameOver();
 			}
 			else
 			{
@@ -384,12 +384,33 @@ void AMyCharacterCPP::ReiniciarPartida()
 	UMyGameInstance* myGameInstance = Cast<UMyGameInstance>(GetGameInstance());
 	if (IsValid(myGameInstance))
 	{
-		myGameInstance->life = 100.0f;  
+		myGameInstance->life = 100.0f; 
+		myGameInstance->diamantes = 0;    
+		myGameInstance->coleccionable = 0;
 		death = false;
 
 		// Get Current Level Name + Open Level
 		UGameplayStatics::OpenLevel(this, FName(*UGameplayStatics::GetCurrentLevelName(this)));
 	}
+}
+
+void AMyCharacterCPP::GameOver()
+{
+	APlayerController* playerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
+	if (!IsValid(playerController))
+	{
+		return;
+	}
+
+	if (IsValid(gameOverWidgetClass))
+	{
+		UGameOverWidgetCPP* gameOverWidget = CreateWidget<UGameOverWidgetCPP>(playerController, gameOverWidgetClass);
+		if (IsValid(gameOverWidget))
+		{
+			gameOverWidget->AddToViewport();
+		}
+	}
+	playerController->bShowMouseCursor = true;
 }
 
 void AMyCharacterCPP::GetCoin()

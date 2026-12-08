@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GameOverWidgetCPP.h"
 #include "MyUserWidgetCPP.h"
 #include "GameFramework/Character.h"
 #include "MyGameInstance.h" 
@@ -110,6 +111,9 @@ public:
 	UPROPERTY(EditAnywhere, Category = UI)
 	TSubclassOf<UMyUserWidgetCPP> myUserWidgetCPPClass; //Esto es para un objeto que no existe en el mundo
 	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
+	TSubclassOf<UGameOverWidgetCPP> gameOverWidgetClass;
+	
 	UPROPERTY(EditAnywhere, Category = UI)
 	UMyUserWidgetCPP* gameplayWidget; //Esto coge un objeto
 	
@@ -156,5 +160,6 @@ public:
 	void GetCoin();
 	void GetDiamond();
 	void ReiniciarPartida(); 
+	void GameOver();
 };
 

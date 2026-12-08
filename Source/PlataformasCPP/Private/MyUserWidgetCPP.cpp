@@ -2,7 +2,6 @@
 
 
 #include "MyUserWidgetCPP.h"
-
 #include "MyGameInstance.h"
 
 void UMyUserWidgetCPP::UpdateLifeBar()
@@ -22,7 +21,7 @@ void UMyUserWidgetCPP::UpdateCoinsText()
     
 	if (IsValid(gameInstance))
 	{
-		CoinsText->SetText(FText::FromString("x" + FString::FromInt(gameInstance->coleccionable))); //sumar moneda
+		CoinsText->SetText(FText::FromString(TEXT("x") + FString::FromInt(gameInstance->coleccionable))); //sumar moneda
 	}
 }
 
@@ -32,7 +31,7 @@ void UMyUserWidgetCPP::UpdateDiamonds()
     
 	if (IsValid(gameInstance))
 	{
-		DiamondText->SetText(FText::FromString("x" + FString::FromInt(gameInstance->diamantes)));
+		DiamondText->SetText(FText::FromString(TEXT("x") + FString::FromInt(gameInstance->diamantes)));
 	}
 }
 

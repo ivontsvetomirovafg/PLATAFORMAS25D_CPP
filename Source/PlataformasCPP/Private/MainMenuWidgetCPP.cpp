@@ -8,12 +8,20 @@
 void UMainMenuWidgetCPP::NativeConstruct()
 {
 	Super::NativeConstruct();
-	PlayButton->OnClicked.AddDynamic(this, &UMainMenuWidgetCPP::PlayButtonClicked);
+	if (IsValid(PlayButton))
+	{
+		PlayButton->OnClicked.AddDynamic(this, &UMainMenuWidgetCPP::PlayButtonClicked);
+	}
+	
+	if (IsValid(ExitButton))
+	{
+		ExitButton->OnClicked.AddDynamic(this, &UMainMenuWidgetCPP::ExitButtonClicked);
+	}
 }
 
 void UMainMenuWidgetCPP::PlayButtonClicked()
 {
-	UGameplayStatics::OpenLevel(this, "NewMap");
+	UGameplayStatics::OpenLevel(this, "Lvl1");
 }
 
 void UMainMenuWidgetCPP::ExitButtonClicked()
