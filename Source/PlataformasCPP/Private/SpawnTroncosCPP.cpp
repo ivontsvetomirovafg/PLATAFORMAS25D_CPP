@@ -3,7 +3,7 @@
 
 #include "SpawnTroncosCPP.h"
 #include "Components/ArrowComponent.h"
-#include "ATroncosHorizontalCPP.h"
+#include "TroncosHorizontalCPP.h"
 #include "TimerManager.h"
 
 // Sets default values
@@ -13,7 +13,7 @@ ASpawnTroncosCPP::ASpawnTroncosCPP()
 	PrimaryActorTick.bCanEverTick = true;
 	
 	spawn = CreateDefaultSubobject<UArrowComponent>(TEXT("spawn"));
-	spawn->SetupAttachment(spawn);
+	SetRootComponent(spawn);
 }
 
 // Called when the game starts or when spawned
@@ -21,14 +21,14 @@ void ASpawnTroncosCPP::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	GetWorldTimerManager().SetTimer(timerSpawn, this, &ATriggerTroncosCPP::SpawnTronco, tiempoSpawn, true);
+	GetWorldTimerManager().SetTimer(timerSpawn, this, &ASpawnTroncosCPP::SpawnTronco, tiempoSpawn, true);
 }
 
-void ATriggerTroncosCPP::SpawnTronco()
+void ASpawnTroncosCPP::SpawnTronco()
 {
 	if (IsValid(troncoRodante))
 	{
-		ATroncoRodanteCPP* troncoInstanciado = GetWorld()->SpawnActor<ATroncoRodanteCPP>(troncoRodante, spawn->GetComponentLocation(), spawn->GetComponentRotation());
+		GetWorld()->SpawnActor<ATroncosHorizontalCPP>(troncoRodante, spawn->GetComponentLocation(), spawn->GetComponentRotation());
 	}
 }
 

@@ -3,6 +3,7 @@
 
 #include "PlataformaCPP.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/BoxComponent.h"
 
 // Sets default values
 APlataformaCPP::APlataformaCPP()

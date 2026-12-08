@@ -415,7 +415,7 @@ void AMyCharacterCPP::GetDiamond()
 	}
 
 	myGameInstance->life = maxLife;  
-	myGameInstance->coleccionable ++;  
+	myGameInstance->diamantes ++;  
 
 	if (IsValid(gameplayWidget))
 	{

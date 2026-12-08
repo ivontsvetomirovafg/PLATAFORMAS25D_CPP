@@ -21,10 +21,10 @@ void ATroncosHorizontalCPP::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	meshTronco->OnComponentHit.AddDynamic(this, &ATroncoRodanteCPP::TroncoHit);
+	meshTronco->OnComponentHit.AddDynamic(this, &ATroncosHorizontalCPP::TroncoHit);
 }
 
-void TroncosHorizontalCPP::TroncoHit(UPrimitiveComponent* hitComponent, AActor* otherActor,
+void ATroncosHorizontalCPP::TroncoHit(UPrimitiveComponent* hitComponent, AActor* otherActor,
 	UPrimitiveComponent* otherComponent, FVector normalImpulse, const FHitResult& hit)
 {
 	AMyCharacterCPP* prota = Cast<AMyCharacterCPP>(otherActor);

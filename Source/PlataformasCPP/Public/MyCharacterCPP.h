@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "MyUserWidgetCPP.h"
 #include "GameFramework/Character.h"
-#include "MyGameInstanceCPP.h" 
+#include "MyGameInstance.h" 
 #include "MyCharacterCPP.generated.h"
 
 class UCameraComponent;

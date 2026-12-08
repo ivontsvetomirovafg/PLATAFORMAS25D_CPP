@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "PlataformaCPP.generated.h"
-
+class UBoxComponent;
 UCLASS()
 class PLATAFORMASCPP_API APlataformaCPP : public AActor
 {
@@ -36,4 +36,6 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	UStaticMeshComponent* meshPlataforma;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UBoxComponent* box;
 };
