@@ -9,7 +9,7 @@ void UEnemyAnimInstance2::NativeUpdateAnimation(float DeltaSeconds)
 	
 	if (IsValid(enemy))
 	{
-		horizontalEnemy2 = FMath::Abs(enemy->horizontal);
+		horizontalEnemy2 = FMath::Abs(enemy->horizontalEnemy2);
 		die = enemy-> death; 
 	}
 }
@@ -17,5 +17,5 @@ void UEnemyAnimInstance2::NativeUpdateAnimation(float DeltaSeconds)
 void UEnemyAnimInstance2::NativeInitializeAnimation()
 {
 	Super::NativeInitializeAnimation();	
-	enemy = Cast<AEnemyCPP>(TryGetPawnOwner());
+	enemy = Cast<AEnemy2CPP>(TryGetPawnOwner());
 }

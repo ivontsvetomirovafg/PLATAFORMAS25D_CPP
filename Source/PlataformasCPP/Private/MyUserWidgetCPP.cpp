@@ -19,20 +19,20 @@ void UMyUserWidgetCPP::UpdateLifeBar()
 void UMyUserWidgetCPP::UpdateCoinsText()
 {
 	UMyGameInstance* gameInstance = Cast<UMyGameInstance>(GetGameInstance());
-	
+    
 	if (IsValid(gameInstance))
 	{
-		CoinsText->SetText(FText::AsNumber(gameInstance->coleccionable)); //sumar moneda
+		CoinsText->SetText(FText::FromString("x" + FString::FromInt(gameInstance->coleccionable))); //sumar moneda
 	}
 }
 
 void UMyUserWidgetCPP::UpdateDiamonds()
 {
 	UMyGameInstance* gameInstance = Cast<UMyGameInstance>(GetGameInstance());
-	
+    
 	if (IsValid(gameInstance))
 	{
-		DiamondText->SetText(FText::AsNumber(gameInstance->diamantes)); //sumar diamante
+		DiamondText->SetText(FText::FromString("x" + FString::FromInt(gameInstance->diamantes)));
 	}
 }
 
@@ -41,6 +41,6 @@ void UMyUserWidgetCPP::UpdateLives()
 	UMyGameInstance* gameInstance = Cast<UMyGameInstance>(GetGameInstance());
 	if (IsValid(gameInstance))
 	{
-		textLives->SetText(FText::AsNumber(gameInstance->lives));
+		textLives->SetText(FText::FromString("x" + FString::FromInt(gameInstance->lives)));
 	}
 }

@@ -16,7 +16,7 @@ class PLATAFORMASCPP_API UEnemyAnimInstance2 : public UAnimInstance
 	GENERATED_BODY()
 	
 public: 	
-	AEnemyCPP* enemy;
+	AEnemy2CPP* enemy;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	float horizontalEnemy2;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)

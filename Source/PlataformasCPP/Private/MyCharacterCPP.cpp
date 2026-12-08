@@ -66,7 +66,7 @@ void AMyCharacterCPP::BeginPlay()
 	
 	//DEBUG
 	//UE_LOG(LogTemp, Log, TEXT("Antonio va a pescar")); --> Log de consola
-	GEngine->AddOnScreenDebugMessage(-1,10.0f,FColor::Red,TEXT("BeginPlay del player"));
+	//GEngine->AddOnScreenDebugMessage(-1,10.0f,FColor::Red,TEXT("BeginPlay del player"));
 	
 	if (IsValid(punchLeftCollider) && IsValid(punchRightCollider))
 	{
@@ -302,16 +302,12 @@ void AMyCharacterCPP::OnPunchBeginOverlap(UPrimitiveComponent* overlappedCOmpone
 
 void AMyCharacterCPP::ActivateColliders()
 {
-	GEngine->AddOnScreenDebugMessage(-1,10.0f,FColor::Green,TEXT("Collider Activado"));
-
 	punchLeftCollider->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	punchRightCollider->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 }
 
 void AMyCharacterCPP::DeactivateColliders()
 {
-	GEngine->AddOnScreenDebugMessage(-1,10.0f,FColor::Red,TEXT("Collider Desactivado"));
-
 	punchLeftCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	punchRightCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
@@ -428,6 +424,47 @@ void AMyCharacterCPP::GetDiamond()
 	}
 }
 
+// TRONCO //
+void AMyCharacterCPP::RecibirEmpuje(AActor* tronco)
+{
+    troncoEmpuje = tronco;
+    alphaEmpuje = 0.0f;
+
+    // Set Alpha = Alpha + 0.2
+    alphaEmpuje = alphaEmpuje + 0.2f;
+
+    // Lerp: de mi posicion a mi posicion con -50 en X
+    FVector posActual = GetActorLocation();
+    FVector posFinal = FVector(posActual.X - 50.0f, posActual.Y, posActual.Z);
+    SetActorLocation(FMath::Lerp(posActual, posFinal, alphaEmpuje));
+
+    // Delay 0.02
+    GetWorld()->GetTimerManager().SetTimer(timerEmpuje, this, &AMyCharacterCPP::DespuesEmpuje, 0.02f);
+}
+
+void AMyCharacterCPP::DespuesEmpuje()
+{
+    if (alphaEmpuje < 1.0f)
+    {
+       // se repite (como el Branch True del Blueprint)
+       alphaEmpuje = alphaEmpuje + 0.2f;
+       FVector posActual = GetActorLocation();
+       FVector posFinal = FVector(posActual.X - 50.0f, posActual.Y, posActual.Z);
+       SetActorLocation(FMath::Lerp(posActual, posFinal, alphaEmpuje));
+       GetWorld()->GetTimerManager().SetTimer(timerEmpuje, this, &AMyCharacterCPP::DespuesEmpuje, 0.02f);
+    }
+    else
+    {
+       if (death == false)
+       {
+          EnableInput(UGameplayStatics::GetPlayerController(this, 0));
+       }
+       if (IsValid(troncoEmpuje))
+       {
+          troncoEmpuje->Destroy();
+       }
+    }
+}
 
 
 

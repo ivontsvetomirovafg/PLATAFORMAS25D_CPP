@@ -5,8 +5,8 @@
 #include "CoreMinimal.h"
 #include "MyUserWidgetCPP.h"
 #include "GameFramework/Character.h"
-#include "MyCharacterCPP.generated.h"
 #include "MyGameInstanceCPP.h" 
+#include "MyCharacterCPP.generated.h"
 
 class UCameraComponent;
 class USpringArmComponent;
@@ -118,6 +118,16 @@ public:
 	USoundBase* jumpSFX;
 	UPROPERTY(EditAnywhere, Category = Audio)
 	USoundCue* hitSFX;
+	
+	// TRONCO //
+	
+	float alphaEmpuje = 0.0f;
+	FTimerHandle timerEmpuje;
+	UPROPERTY()
+	AActor* troncoEmpuje;   
+
+	void RecibirEmpuje(AActor* tronco);
+	void DespuesEmpuje();
 	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;

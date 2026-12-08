@@ -6,6 +6,9 @@
 #include "GameFramework/Actor.h"
 #include "TroncosHorizontalCPP.generated.h"
 
+class UStaticMeshComponent;
+class AMyCharacterCPP;
+
 UCLASS()
 class PLATAFORMASCPP_API ATroncosHorizontalCPP : public AActor
 {
@@ -23,4 +26,10 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UStaticMeshComponent* meshTronco;
+
+	UFUNCTION()
+	void TroncoHit(UPrimitiveComponent* hitComponent, AActor* otherActor,
+		UPrimitiveComponent* otherComponent, FVector normalImpulse, const FHitResult& hit);
 };
