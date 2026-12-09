@@ -7,6 +7,7 @@
 #include "MyUserWidgetCPP.h"
 #include "GameFramework/Character.h"
 #include "MyGameInstance.h" 
+#include "PauseWidgetCPP.h"
 #include "MyCharacterCPP.generated.h"
 
 class UCameraComponent;
@@ -92,8 +93,15 @@ public:
 	UPROPERTY(EditAnywhere, Category = Input)
 	UInputAction* heavyPunchAction;
 	
+	// PAUSE //
 	UPROPERTY(EditAnywhere, Category = Input)
 	UInputAction* pauseAction;
+	
+	UPROPERTY()
+	UPauseWidgetCPP* pausePanel;
+
+	bool pause = false;
+
 	
 	// ANIMS // 
 	UPROPERTY(EditAnywhere, Category = Animations)
@@ -113,6 +121,9 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
 	TSubclassOf<UGameOverWidgetCPP> gameOverWidgetClass;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
+	TSubclassOf<UPauseWidgetCPP> pauseWidgetClass;
 	
 	UPROPERTY(EditAnywhere, Category = UI)
 	UMyUserWidgetCPP* gameplayWidget; //Esto coge un objeto
@@ -144,8 +155,8 @@ public:
 	void Jumping (const FInputActionValue& value);
 	void Punch (const FInputActionValue& value);
 	void HeavyPunch (const FInputActionValue& value);
-	void ContinueCombo();
-	void Pause (const FInputActionValue& value);
+	void ContinueCombo();	
+	void Pause (const FInputActionValue& value);;
 	void EndHeavyPunch();
 	//void StopJumping (const FInputActionValue& value);
 	

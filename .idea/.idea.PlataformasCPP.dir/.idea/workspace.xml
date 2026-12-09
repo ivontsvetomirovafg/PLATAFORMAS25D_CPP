@@ -15,15 +15,14 @@
   <component name="ChangeListManager">
     <list default="true" id="6d5193c9-4761-4713-bbc9-c914be9b1d0d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.PlataformasCPP.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PlataformasCPP.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/BluprintCPP/CharacterCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluprintCPP/CharacterCPP.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/HandPaintedEnvironment/Assets/stylized-coin/source/CoinMat.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/HandPaintedEnvironment/Assets/stylized-coin/source/CoinMat.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/BluprintCPP/TrampaTroncoCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluprintCPP/TrampaTroncoCPP.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/BluprintCPP/TrampaTroncoHorizCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluprintCPP/TrampaTroncoHorizCPP.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Lvl/Lvl1.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Lvl/Lvl1.umap" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Lvl/MainMenuu.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Lvl/MainMenuu.umap" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/UI/GameOver.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/UI/GameOver.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MainMenuWidgetCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MainMenuWidgetCPP.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MyCharacterCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MyCharacterCPP.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MyUserWidgetCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MyUserWidgetCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TrampaTroncoCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TrampaTroncoCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TroncosHorizontalCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TroncosHorizontalCPP.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/MyCharacterCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/MyCharacterCPP.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/TroncosHorizontalCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/TroncosHorizontalCPP.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,98 +39,100 @@
     <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Private/GameOverWidgetCPP.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Private/Lvl1CPP.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Private/MyMainMenuCPP.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Private/PauseWidgetCPP.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Public/PauseWidgetCPP.h" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000155132038" />
-      <entry key="MS500" value="1.0436738023820253" />
-      <entry key="S2" value="1.5776280964344158" />
-      <entry key="S5" value="2.362018064330571" />
-      <entry key="S10" value="3.781572589074925" />
-      <entry key="S30" value="7.150483330666621" />
-      <entry key="S60" value="8.793555907617193" />
-      <entry key="M2" value="9.815240555666934" />
-      <entry key="M5" value="10.504933609653303" />
-      <entry key="M10" value="10.763164370231715" />
-      <entry key="M15" value="10.96952066570895" />
-      <entry key="M30" value="12.794314646077462" />
-      <entry key="H1" value="19.193522272606394" />
-      <entry key="H2" value="29.044727442884483" />
-      <entry key="H4" value="38.08357077580815" />
-      <entry key="D1" value="49.23824013741266" />
-      <entry key="W1" value="51.5929308429473" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000069337723681" />
+      <entry key="S2" value="1.0912520006659077" />
+      <entry key="S5" value="1.383792919243615" />
+      <entry key="S10" value="1.6195122834050735" />
+      <entry key="S30" value="1.8867478899357266" />
+      <entry key="S60" value="2.424561382746009" />
+      <entry key="M2" value="4.162442132199872" />
+      <entry key="M5" value="9.057532002063349" />
+      <entry key="M10" value="13.913028363110604" />
+      <entry key="M15" value="16.53696508472125" />
+      <entry key="M30" value="21.141747951614818" />
+      <entry key="H1" value="28.8341980960657" />
+      <entry key="H2" value="39.60431058770939" />
+      <entry key="H4" value="49.51320210255204" />
+      <entry key="D1" value="61.90394529068288" />
+      <entry key="W1" value="64.5429753833804" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="6.289142098900062E-287" />
-      <entry key="S5" value="3.3070180319777023E-115" />
-      <entry key="S10" value="5.7506678151130454E-58" />
-      <entry key="S30" value="8.315839408017279E-20" />
-      <entry key="S60" value="2.8837197173125846E-10" />
-      <entry key="M2" value="1.6981519793838382E-5" />
-      <entry key="M5" value="0.012376621905779438" />
-      <entry key="M10" value="0.11577348219956252" />
-      <entry key="M15" value="0.26776537411713425" />
-      <entry key="M30" value="0.923426771703807" />
-      <entry key="H1" value="2.6243618290706645" />
-      <entry key="H2" value="5.126498566713425" />
-      <entry key="H4" value="7.425148059426295" />
-      <entry key="D1" value="10.286781459889074" />
-      <entry key="W1" value="10.894756989338088" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="1.4365650051313273E-161" />
+      <entry key="S10" value="3.7902044867412224E-81" />
+      <entry key="S30" value="1.5591487365766515E-27" />
+      <entry key="S60" value="3.9486057495990527E-14" />
+      <entry key="M2" value="1.9871100461065387E-7" />
+      <entry key="M5" value="0.0020888164027113502" />
+      <entry key="M10" value="0.047561787557025594" />
+      <entry key="M15" value="0.14797458509995443" />
+      <entry key="M30" value="0.6864656632690002" />
+      <entry key="H1" value="2.2627256039961785" />
+      <entry key="H2" value="4.7601970370045255" />
+      <entry key="H4" value="7.15495921826611" />
+      <entry key="D1" value="10.223427485688987" />
+      <entry key="W1" value="10.885146111988552" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4536102332673342E-5" />
-      <entry key="MS500" value="0.11020967521967764" />
-      <entry key="S2" value="0.8977743641544558" />
-      <entry key="S5" value="1.9530787689467897" />
-      <entry key="S10" value="3.5407440757389828" />
-      <entry key="S30" value="7.059786669247187" />
-      <entry key="S60" value="8.746682207789657" />
-      <entry key="M2" value="9.791417171843715" />
-      <entry key="M5" value="10.507632835836633" />
-      <entry key="M10" value="10.873879146282249" />
-      <entry key="M15" value="11.233580592003294" />
-      <entry key="M30" value="13.714510585187872" />
-      <entry key="H1" value="21.814039378943324" />
-      <entry key="H2" value="34.1676277524755" />
-      <entry key="H4" value="45.5061574927814" />
-      <entry key="D1" value="59.524438695545726" />
-      <entry key="W1" value="62.48759986709306" />
+      <entry key="MS100" value="1.2903052252946528E-4" />
+      <entry key="MS500" value="0.16678852251801482" />
+      <entry key="S2" value="0.6961443563051556" />
+      <entry key="S5" value="1.1541692004863102" />
+      <entry key="S10" value="1.4783921859262743" />
+      <entry key="S30" value="1.830169423363411" />
+      <entry key="S60" value="2.3897553290234836" />
+      <entry key="M2" value="4.1369775577238705" />
+      <entry key="M5" value="9.041926526597122" />
+      <entry key="M10" value="13.948218993573624" />
+      <entry key="M15" value="16.675309619133802" />
+      <entry key="M30" value="21.821579310773394" />
+      <entry key="H1" value="31.09136331084327" />
+      <entry key="H2" value="44.36000869712956" />
+      <entry key="H4" value="56.665105163416634" />
+      <entry key="D1" value="72.12669416070415" />
+      <entry key="W1" value="75.42801938921299" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="Toolset" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 8,
-  "fromUser": false
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3NCUFfJzpehNUtg8fOCoIPPMkAv" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Uproject.PlataformasCPP.executor": "Run",
-    "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "main",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "rider.unittesting.toolwindow.stripe.button.shown": "true",
-    "settings.editor.selected.configurable": "SolutionBuilderGeneralOptionsPage"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Uproject.PlataformasCPP.executor&quot;: &quot;Run&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;rider.unittesting.toolwindow.stripe.button.shown&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;SolutionBuilderGeneralOptionsPage&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="PlataformasCPP" type="Uproject" factoryName="rider.uproject">
       <configuration_1 setup="1">

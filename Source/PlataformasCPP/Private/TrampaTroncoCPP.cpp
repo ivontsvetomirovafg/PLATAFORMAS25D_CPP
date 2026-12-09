@@ -21,7 +21,7 @@ ATrampaTroncoCPP::ATrampaTroncoCPP()
 
 	colision = CreateDefaultSubobject<UCapsuleComponent>(TEXT("colision"));
 	colision->SetupAttachment(meshTronco);
-	colision->SetCapsuleSize(50.0f, 117.0f); 
+	colision->SetCapsuleSize(60.0f, 117.0f); 
 }
 
 // Called when the game starts or when spawned

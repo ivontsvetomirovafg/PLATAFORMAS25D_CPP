@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Components/CapsuleComponent.h"
 #include "GameFramework/Actor.h"
 #include "TroncosHorizontalCPP.generated.h"
 
@@ -28,6 +29,8 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	UStaticMeshComponent* meshTronco;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components)
+	UCapsuleComponent* colision;
 
 	UFUNCTION()
 	void TroncoHit(UPrimitiveComponent* hitComponent, AActor* otherActor,

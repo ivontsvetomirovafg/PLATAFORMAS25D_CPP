@@ -268,11 +268,6 @@ void AMyCharacterCPP::ContinueCombo()
 	}
 }
 
-void AMyCharacterCPP::Pause(const FInputActionValue& value)
-{
-	//pausa
-}
-
 void AMyCharacterCPP::EndHeavyPunch()
 {
 	heavyPunching = false;
@@ -443,6 +438,44 @@ void AMyCharacterCPP::GetDiamond()
 		gameplayWidget->UpdateLifeBar();    
 		gameplayWidget->UpdateDiamonds();  
 	}
+}
+
+void AMyCharacterCPP::Pause(const FInputActionValue& value)
+{
+	APlayerController* playerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
+	if (!IsValid(playerController))
+	{
+		return; 
+	}
+
+	if (pause == true) 
+	{
+		if (IsValid(pausePanel))
+		{
+			pausePanel->RemoveFromParent(); // Quita el panel de la pantalla
+		}
+
+		pause = false;
+		UGameplayStatics::SetGamePaused(GetWorld(), false);   // El juego vuelve a correr
+		playerController->SetInputMode(FInputModeGameOnly()); // Los controles vuelven al personaje
+		playerController->bShowMouseCursor = false;      
+	}
+	else 
+	{
+		if (IsValid (pauseWidgetClass))
+		{
+			pausePanel = CreateWidget<UPauseWidgetCPP>(playerController, pauseWidgetClass);
+			if (IsValid(pausePanel))
+			{
+				pausePanel->AddToViewport(); 
+			}
+		}
+
+		pause = true;
+		UGameplayStatics::SetGamePaused(GetWorld(), true);      
+		playerController->SetInputMode(FInputModeGameAndUI());   // Teclado y botones funcionan a la vez
+		playerController->bShowMouseCursor = true; 
+	}             
 }
 
 // TRONCO //
