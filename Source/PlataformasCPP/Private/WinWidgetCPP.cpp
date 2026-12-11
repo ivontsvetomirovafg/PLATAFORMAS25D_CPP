@@ -49,6 +49,10 @@ void UWinWidgetCPP::UpdateColeccionables()
 
 void UWinWidgetCPP::OnNextLevelClicked()
 {
+	if (IsValid(clickSFX))
+	{
+		UGameplayStatics::PlaySound2D(this, clickSFX);
+	}
 	UMyGameInstance* gameInstance = Cast<UMyGameInstance>(GetGameInstance());
 
 	if (IsValid(gameInstance))
@@ -61,5 +65,9 @@ void UWinWidgetCPP::OnNextLevelClicked()
 
 void UWinWidgetCPP::OnMainMenuClicked()
 {
+	if (IsValid(clickSFX))
+	{
+		UGameplayStatics::PlaySound2D(this, clickSFX);
+	}
 	UGameplayStatics::OpenLevel(this, mainMenuName);
 }

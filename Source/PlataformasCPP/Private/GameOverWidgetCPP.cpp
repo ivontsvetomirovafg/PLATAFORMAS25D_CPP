@@ -22,6 +22,10 @@ void UGameOverWidgetCPP::NativeConstruct()
 
 void UGameOverWidgetCPP::RetryButtonClick()
 {
+	if (IsValid(clickSFX))
+	{
+		UGameplayStatics::PlaySound2D(this, clickSFX);
+	}
 	UMyGameInstance* myGameInstance = Cast<UMyGameInstance>(GetGameInstance());
 	if (IsValid(myGameInstance))
 	{
@@ -44,5 +48,9 @@ void UGameOverWidgetCPP::RetryButtonClick()
 
 void UGameOverWidgetCPP::MainMenuButtonClick()
 {
+	if (IsValid(clickSFX))
+	{
+		UGameplayStatics::PlaySound2D(this, clickSFX);
+	}
 	UGameplayStatics::OpenLevel(this, mainMenuName);
 }

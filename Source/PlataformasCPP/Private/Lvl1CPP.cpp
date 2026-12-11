@@ -5,7 +5,7 @@
 #include "MyCharacterCPP.h" 
 #include "WinWidgetCPP.h"
 #include "Kismet/GameplayStatics.h"
-
+#include "Components/AudioComponent.h"
 
 void ALvl1CPP::BeginPlay()
 {
@@ -34,11 +34,21 @@ void ALvl1CPP::Win(UPrimitiveComponent* overlappedComponent, AActor* otherActor,
 		return;
 	}
 	
+	if (IsValid(winSFX))
+	{
+		UGameplayStatics::PlaySound2D(this, winSFX);
+	}
+
+	if (IsValid(prota->musicComponent))
+	{
+		prota->musicComponent->Stop();
+	}
+	
 	APlayerController* playerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	if (IsValid(winWidgetClass) && (playerController))
 	{
 		UUserWidget* widget = CreateWidget<UUserWidget>(playerController, winWidgetClass);
-		if (widget)
+		if (IsValid (widget))
 		{
 			widget->AddToViewport();
 		}

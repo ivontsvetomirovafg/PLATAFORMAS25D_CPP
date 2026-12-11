@@ -24,6 +24,9 @@ public:
 	UPROPERTY(meta = (BindWidget))
 	UButton* ExitButton;
 	
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* clickSFX;
+	
 	UFUNCTION()
 	void PlayButtonClicked();
 	

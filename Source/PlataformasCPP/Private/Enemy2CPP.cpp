@@ -5,6 +5,7 @@
 #include "AIController.h"
 #include "MyCharacterCPP.h"
 #include "SpawnAttack.h"
+#include "SubManager.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -90,10 +91,10 @@ void AEnemy2CPP::Attack()
 		duration = PlayAnimMontage(attackEnemyMontage);
 	}
 	
-	if (IsValid(attackEnemySFX))
+	/*if (IsValid(attackEnemySFX))
 	{
 		UGameplayStatics::PlaySoundAtLocation(this, attackEnemySFX, GetActorLocation());
-	}
+	}*/
 
 	GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemy2CPP::SpawnAttack, attackDelay);
 }
@@ -104,8 +105,15 @@ void AEnemy2CPP::SpawnAttack()
 	{
 		return; 
 	}
+	
 	ASpawnAttack* bolaInstanciada = GetWorld()-> SpawnActor <ASpawnAttack> (bolaAttack, manoDisparo->GetComponentLocation(), manoDisparo->GetComponentRotation());
 	GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemy2CPP::EndAttack, attackCooldown);
+	
+	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+	if (IsValid(audioManager) && IsValid(attackEnemySFX))
+	{
+		audioManager->PlaySound(attackEnemySFX);
+	}
 }
 
 void AEnemy2CPP::EndAttack()
@@ -119,6 +127,8 @@ void AEnemy2CPP::TakeDamg(float _damage)
 	{
 		return;
 	}
+	
+
 	
 	life -= _damage;
 	
@@ -138,7 +148,12 @@ void AEnemy2CPP::TakeDamg(float _damage)
 			StopAnimMontage(attackEnemyMontage);
 		}
 		
-		UGameplayStatics::PlaySoundAtLocation(this, enemyDamageSFX, GetActorLocation());
+		USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+		if (IsValid(audioManager) && IsValid(enemyDamageSFX))
+		{
+			audioManager->PlaySound(enemyDamageSFX);
+		}
+		//UGameplayStatics::PlaySoundAtLocation(this, enemyDamageSFX, GetActorLocation());
 
 		AAIController* aiController = Cast<AAIController>(GetController());
 		if (IsValid(aiController))

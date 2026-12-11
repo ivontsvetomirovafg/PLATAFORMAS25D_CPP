@@ -17,6 +17,7 @@ class UInputAction;
 struct FInputActionValue;
 class UAnimMontage;
 class USphereComponent;
+class UAudioComponent;
 
 UCLASS()
 class PLATAFORMASCPP_API AMyCharacterCPP : public ACharacter
@@ -40,6 +41,7 @@ public:
 	
 	bool jumping;		
 	bool death;
+	bool hitEnemy = false;
 	float horizontal; 
 	
 	UPROPERTY(EditAnywhere, Category = Variables)
@@ -55,6 +57,7 @@ public:
 	FTimerHandle timer;
 	FTimerHandle timerHit; 
 	FTimerHandle timerReiniciar;
+	FTimerHandle timerPunchSound;
 	
 	FTimerHandle timerLives;
 	FTimerHandle timerLifeBar;
@@ -101,7 +104,6 @@ public:
 	UPauseWidgetCPP* pausePanel;
 
 	bool pause = false;
-
 	
 	// ANIMS // 
 	UPROPERTY(EditAnywhere, Category = Animations)
@@ -132,10 +134,24 @@ public:
 	UPROPERTY(EditAnywhere, Category = Audio)
 	USoundBase* jumpSFX;
 	UPROPERTY(EditAnywhere, Category = Audio)
-	USoundCue* hitSFX;
+	USoundBase* hitSFX;
+
+	UPROPERTY(EditAnywhere, Category = Audio)
+	TArray<USoundBase*> punchSFX;
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* airPunchSFX;
+	
+	UPROPERTY(VisibleAnywhere, Category = Audio)
+	UAudioComponent* musicComponent;
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* music1;
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* music2;
+	
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* gameOverSFX;
 	
 	// TRONCO //
-	
 	float alphaEmpuje = 0.0f;
 	FTimerHandle timerEmpuje;
 	UPROPERTY()
@@ -172,5 +188,9 @@ public:
 	void GetDiamond();
 	void ReiniciarPartida(); 
 	void GameOver();
+	
+	void PlayPunchSound();
+	void PlayAirPunchSound();
+	void PunchDelaySFX();
 };
 

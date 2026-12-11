@@ -16,6 +16,7 @@
 #include "SubManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Components/AudioComponent.h"
 //#include "EnhancedLocalPlayerSubsystem.h"
 
 // Sets default values
@@ -41,6 +42,11 @@ AMyCharacterCPP::AMyCharacterCPP()
 	punchRightCollider->AttachToComponent(GetMesh(), attachmentRules,"RightHand");
 	punchLeftCollider->SetSphereRadius(20);
 	punchRightCollider->SetSphereRadius(20);
+	
+	musicComponent = CreateDefaultSubobject<UAudioComponent>("Music");
+	musicComponent->SetupAttachment(RootComponent);
+	musicComponent->bAutoActivate = false;
+	musicComponent->bAllowSpatialization = false;
 }
 
 // Called when the game starts or when spawned
@@ -48,6 +54,21 @@ void AMyCharacterCPP::BeginPlay()
 {
 	Super::BeginPlay();
 	DeactivateColliders();
+	
+	if (IsValid(musicComponent))
+	{
+		FString levelName = UGameplayStatics::GetCurrentLevelName(this);
+		if (levelName == "Lvl1" && IsValid(music1))
+		{
+			musicComponent->SetSound(music1);
+			musicComponent->Play();
+		}
+		else if (levelName == "Lvl2" && IsValid(music2))
+		{
+			musicComponent->SetSound(music2);
+			musicComponent->Play();
+		}
+	}
 	
 	APlayerController* playerController = Cast<APlayerController>(Controller);
 	if (!IsValid(playerController))
@@ -157,7 +178,7 @@ void AMyCharacterCPP::StopMove()
 
 void AMyCharacterCPP::Jumping(const FInputActionValue& value)
 {
-	if (combo >= 1 || heavyPunching == true || !CanJump())
+	if (combo >= 1 || heavyPunching == true || jumping == true || !CanJump())
 	{
 		return;
 	}
@@ -193,6 +214,7 @@ void AMyCharacterCPP::Punch(const FInputActionValue& value)
 	{
 		currentPunch = 1;
 		PlayAnimMontage(punch1Montage);
+		PunchDelaySFX();
 		GetWorld()->GetTimerManager().SetTimer(timer,this,&AMyCharacterCPP::ContinueCombo, 
 			punch1Montage->GetPlayLength());
 	}
@@ -212,6 +234,7 @@ void AMyCharacterCPP::HeavyPunch(const FInputActionValue& value)
 
 	heavyPunching = true;
 	PlayAnimMontage(heavyAttack);
+	PunchDelaySFX();
 	GetWorld()->GetTimerManager().SetTimer(timer, this, &AMyCharacterCPP::EndHeavyPunch,
 		heavyAttack->GetPlayLength());
 }
@@ -237,6 +260,7 @@ void AMyCharacterCPP::ContinueCombo()
 		if (IsValid(punch2Montage))
 		{
 			PlayAnimMontage(punch2Montage);
+			PunchDelaySFX();
 			GetWorld()->GetTimerManager().SetTimer(timer,this,&AMyCharacterCPP::ContinueCombo,
 			punch2Montage->GetPlayLength());
 		}
@@ -251,6 +275,7 @@ void AMyCharacterCPP::ContinueCombo()
 		if (IsValid(punch3Montage))
 		{
 			PlayAnimMontage(punch3Montage);
+			PunchDelaySFX();
 			GetWorld()->GetTimerManager().SetTimer(timer,this,&AMyCharacterCPP::ContinueCombo,
 				punch3Montage->GetPlayLength());
 		}
@@ -293,6 +318,12 @@ void AMyCharacterCPP::OnPunchBeginOverlap(UPrimitiveComponent* overlappedCOmpone
 	{
 		enemy2->TakeDamg(DamageTotal);
 	}
+	
+	if ((IsValid(enemy) || IsValid(enemy2)) && !hitEnemy)
+	{
+		hitEnemy = true;
+		PlayPunchSound();
+	}
 }
 
 void AMyCharacterCPP::ActivateColliders()
@@ -319,7 +350,7 @@ void AMyCharacterCPP::TakeDamg(float _damage)
 	currentPunch = 0;
 	heavyPunching = false;
 	DeactivateColliders();
-
+	
 	UMyGameInstance* myGameInstance = Cast<UMyGameInstance>(GetGameInstance());
 	if (IsValid(myGameInstance))
 	{
@@ -352,8 +383,9 @@ void AMyCharacterCPP::TakeDamg(float _damage)
 		}
 		else if (IsValid(hitMontage))
 		{
-			PlayAnimMontage(hitMontage);
-			GetWorld()->GetTimerManager().SetTimer(timer, this, &AMyCharacterCPP::RecuperarInputs, hitMontage->GetPlayLength());
+			DisableInput(UGameplayStatics::GetPlayerController(this, 0));
+			float tiempo = PlayAnimMontage(hitMontage); // duración del montage
+			GetWorld()->GetTimerManager().SetTimer(timer, this, &AMyCharacterCPP::RecuperarInputs, tiempo);
 		}
 		else
 		{
@@ -361,11 +393,11 @@ void AMyCharacterCPP::TakeDamg(float _damage)
 		}
 	}
 
-	/*USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
 	if (IsValid(audioManager) && IsValid(hitSFX))
 	{
 		audioManager->PlaySound(hitSFX);
-	}*/
+	}
 }
 
 void AMyCharacterCPP::RecuperarInputs()
@@ -396,7 +428,18 @@ void AMyCharacterCPP::GameOver()
 	{
 		return;
 	}
+	
+	if (IsValid(musicComponent))
+	{
+		musicComponent->Stop();
+	}
 
+	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+	if (IsValid(audioManager) && IsValid(gameOverSFX))
+	{
+		audioManager->PlaySound(gameOverSFX);
+	}
+	
 	if (IsValid(gameOverWidgetClass))
 	{
 		UGameOverWidgetCPP* gameOverWidget = CreateWidget<UGameOverWidgetCPP>(playerController, gameOverWidgetClass);
@@ -406,6 +449,40 @@ void AMyCharacterCPP::GameOver()
 		}
 	}
 	playerController->bShowMouseCursor = true;
+}
+
+void AMyCharacterCPP::PlayPunchSound()
+{
+	if (!punchSFX.IsValidIndex(currentPunch - 1))
+	{
+		return;
+	}
+
+	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+	if (IsValid(audioManager) && IsValid(punchSFX[currentPunch - 1]))
+	{
+		audioManager->PlaySound(punchSFX[currentPunch - 1]);
+	}
+}
+
+void AMyCharacterCPP::PlayAirPunchSound()
+{
+	if (hitEnemy == true || death == true)
+	{
+		return;
+	}
+
+	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+	if (IsValid(audioManager) && IsValid(airPunchSFX))
+	{
+		audioManager->PlaySound(airPunchSFX);
+	}
+}
+
+void AMyCharacterCPP::PunchDelaySFX()
+{
+	hitEnemy = false;
+	GetWorld()->GetTimerManager().SetTimer(timerPunchSound, this, &AMyCharacterCPP::PlayAirPunchSound, 0.7f);
 }
 
 void AMyCharacterCPP::GetCoin()
@@ -459,6 +536,11 @@ void AMyCharacterCPP::Pause(const FInputActionValue& value)
 		UGameplayStatics::SetGamePaused(GetWorld(), false);   // El juego vuelve a correr
 		playerController->SetInputMode(FInputModeGameOnly()); // Los controles vuelven al personaje
 		playerController->bShowMouseCursor = false;      
+		if (IsValid(musicComponent))
+		{
+			musicComponent->SetVolumeMultiplier(1.0f);
+		}
+
 	}
 	else 
 	{
@@ -475,6 +557,10 @@ void AMyCharacterCPP::Pause(const FInputActionValue& value)
 		UGameplayStatics::SetGamePaused(GetWorld(), true);      
 		playerController->SetInputMode(FInputModeGameAndUI());   // Teclado y botones funcionan a la vez
 		playerController->bShowMouseCursor = true; 
+		if (IsValid(musicComponent))
+		{
+			musicComponent->SetVolumeMultiplier(0.2f);
+		}
 	}             
 }
 

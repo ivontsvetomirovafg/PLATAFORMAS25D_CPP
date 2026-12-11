@@ -23,6 +23,9 @@ public:
 	UPROPERTY()
 	UBoxComponent* winTrigger;
 	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
+	USoundBase* winSFX;
+	
 	virtual void BeginPlay() override;
 
 	UFUNCTION()

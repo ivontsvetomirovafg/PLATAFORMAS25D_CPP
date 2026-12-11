@@ -3,6 +3,7 @@
 
 #include "DiamondCPP.h"
 #include "MyCharacterCPP.h"
+#include "SubManager.h"
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -52,5 +53,11 @@ void ADiamondCPP::OnDiamondBeginOverlap(UPrimitiveComponent* overlappedCOmponent
 	}
 
 	myCharacter->GetDiamond(); 
+	
+	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+	if (IsValid(audioManager) && IsValid(diamondSFX))
+	{
+		audioManager->PlaySound(diamondSFX);
+	}
 	Destroy(); 
 }

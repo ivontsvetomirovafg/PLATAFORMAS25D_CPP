@@ -26,7 +26,10 @@ public:
 	UTextBlock* WinCoinsText;
 	UPROPERTY(meta = (BindWidget))
 	UTextBlock* WinDiamondText;
-
+	
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* clickSFX;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Niveles")
 	FName nextLevelName = "Lvl2";
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Niveles")

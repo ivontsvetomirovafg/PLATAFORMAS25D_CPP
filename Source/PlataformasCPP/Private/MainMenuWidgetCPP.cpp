@@ -21,10 +21,18 @@ void UMainMenuWidgetCPP::NativeConstruct()
 
 void UMainMenuWidgetCPP::PlayButtonClicked()
 {
+	if (IsValid(clickSFX))
+	{
+		UGameplayStatics::PlaySound2D(this, clickSFX);
+	}
 	UGameplayStatics::OpenLevel(this, "Lvl1");
 }
 
 void UMainMenuWidgetCPP::ExitButtonClicked()
 {
+	if (IsValid(clickSFX))
+	{
+		UGameplayStatics::PlaySound2D(this, clickSFX);
+	}
 	UKismetSystemLibrary::QuitGame(this, nullptr, EQuitPreference::Quit, false);
 }

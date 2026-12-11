@@ -5,6 +5,7 @@
 
 #include "AIController.h"
 #include "MyCharacterCPP.h"
+#include "SubManager.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -114,10 +115,10 @@ void AEnemyCPP::Combat()
 		duration = PlayAnimMontage(punchEnemyMontage);
 	}
 
-	if (IsValid(punchEnemySFX))
+	/*if (IsValid(punchEnemySFX))
 	{
 		UGameplayStatics::PlaySoundAtLocation(this, punchEnemySFX, GetActorLocation());
-	}
+	}*/
 
 	GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemyCPP::EndPunch, duration + attackCooldown);
 }
@@ -137,8 +138,14 @@ void AEnemyCPP::OnPunchBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AA
 	
 	AMyCharacterCPP* player = Cast<AMyCharacterCPP>(otherActor);
 	if (IsValid(player))
-	{
+	{		
+		USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+		if (IsValid(audioManager) && IsValid(punchEnemySFX))
+		{
+			audioManager->PlaySound(punchEnemySFX);
+		}
 		player->TakeDamg(damage);	
+
 		hasHit = true;
 	}
 }
@@ -163,6 +170,7 @@ void AEnemyCPP::TakeDamg(float _damage)
 	}
 	
 	DesactivateColliders(); 
+
 	life -= _damage;
 	
 	if (life <= 0)
@@ -181,7 +189,12 @@ void AEnemyCPP::TakeDamg(float _damage)
 			StopAnimMontage(punchEnemyMontage);
 		}
 		
-		UGameplayStatics::PlaySoundAtLocation(this, enemyDamageSFX, GetActorLocation());
+		USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+		if (IsValid(audioManager) && IsValid(enemyDamageSFX))
+		{
+			audioManager->PlaySound(enemyDamageSFX);
+		}
+		//UGameplayStatics::PlaySoundAtLocation(this, enemyDamageSFX, GetActorLocation());
 
 		AAIController* aiController = Cast<AAIController>(GetController());
 		if (IsValid(aiController))

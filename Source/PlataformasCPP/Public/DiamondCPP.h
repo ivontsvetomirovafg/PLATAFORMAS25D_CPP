@@ -34,6 +34,9 @@ public:
 
 	UPROPERTY(EditAnywhere, Category = Variables)
 	float rotationSpeed = 90.0f; 
+	
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* diamondSFX;
 
 	UFUNCTION()
 	void OnDiamondBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor,

@@ -33,6 +33,10 @@ void UPauseWidgetCPP::NativeConstruct()
 
 void UPauseWidgetCPP::OnContinueButton()
 {
+	if (IsValid(clickSFX))
+	{
+		UGameplayStatics::PlaySound2D(this, clickSFX);
+	}
 	AMyCharacterCPP* prota = Cast<AMyCharacterCPP>(UGameplayStatics::GetPlayerCharacter(this, 0));
 	if (IsValid(prota))
 	{
@@ -42,18 +46,30 @@ void UPauseWidgetCPP::OnContinueButton()
 
 void UPauseWidgetCPP::OnRestartButton()
 {
+	if (IsValid(clickSFX))
+	{
+		UGameplayStatics::PlaySound2D(this, clickSFX);
+	}
 	UGameplayStatics::SetGamePaused(GetWorld(), false);
 	UGameplayStatics::OpenLevel(this, FName(*UGameplayStatics::GetCurrentLevelName(this)));
 }
 
 void UPauseWidgetCPP::OnMainMenuButton()
 {
+	if (IsValid(clickSFX))
+	{
+		UGameplayStatics::PlaySound2D(this, clickSFX);
+	}
 	UGameplayStatics::SetGamePaused(GetWorld(), false);
 	UGameplayStatics::OpenLevel(this, mainMenuName);
 }
 
 void UPauseWidgetCPP::OnExitButton()
 {
+	if (IsValid(clickSFX))
+	{
+		UGameplayStatics::PlaySound2D(this, clickSFX);
+	}
 	APlayerController* playerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	UKismetSystemLibrary::QuitGame(this, playerController, EQuitPreference::Quit, false);
 }

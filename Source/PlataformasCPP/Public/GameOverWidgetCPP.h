@@ -24,7 +24,10 @@ public:
 	UButton* MainMenuButton;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Niveles")
 	FName mainMenuName = "MainMenuu";
-
+	
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* clickSFX;
+	
 	UFUNCTION()
 	void RetryButtonClick();
 
