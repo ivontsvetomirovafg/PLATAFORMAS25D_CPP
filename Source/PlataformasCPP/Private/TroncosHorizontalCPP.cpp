@@ -3,6 +3,7 @@
 
 #include "TroncosHorizontalCPP.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "MyCharacterCPP.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -27,25 +28,27 @@ void ATroncosHorizontalCPP::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	meshTronco->OnComponentHit.AddDynamic(this, &ATroncosHorizontalCPP::TroncoHit);
+	colision->OnComponentBeginOverlap.AddDynamic(this, &ATroncosHorizontalCPP::TroncoBeginOverlap);
 	SetLifeSpan(2.8f);
 }
 
-void ATroncosHorizontalCPP::TroncoHit(UPrimitiveComponent* hitComponent, AActor* otherActor,
-	UPrimitiveComponent* otherComponent, FVector normalImpulse, const FHitResult& hit)
+void ATroncosHorizontalCPP::TroncoBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor,
+	UPrimitiveComponent* otherComponent, int otherBodyIndex, bool fromSweep, const FHitResult& sweepResult)
 {
 	AMyCharacterCPP* prota = Cast<AMyCharacterCPP>(otherActor);
 
-	if (IsValid(prota))
+	if (!IsValid(prota) || otherComponent != prota->GetCapsuleComponent())
 	{
-		if (prota->death == false)
-		{
-			prota->TakeDamg(20.0f);
-			prota->DisableInput(UGameplayStatics::GetPlayerController(this, 0));
-			prota->RecibirEmpuje(this);   
-		}
-		Destroy(); 
+		return;
 	}
+
+	if (prota->death == false)
+	{
+		prota->TakeDamg(20.0f);
+		prota->DisableInput(UGameplayStatics::GetPlayerController(this, 0));
+		prota->RecibirEmpuje(this);
+	}
+	Destroy();
 }
 
 // Called every frame
@@ -54,4 +57,3 @@ void ATroncosHorizontalCPP::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 
 }
-

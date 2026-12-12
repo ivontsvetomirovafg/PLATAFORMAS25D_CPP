@@ -33,6 +33,6 @@ public:
 	UCapsuleComponent* colision;
 
 	UFUNCTION()
-	void TroncoHit(UPrimitiveComponent* hitComponent, AActor* otherActor,
-		UPrimitiveComponent* otherComponent, FVector normalImpulse, const FHitResult& hit);
+	void TroncoBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor, 
+		UPrimitiveComponent* otherComponent, int otherBodyIndex, bool fromSweep, const FHitResult& sweepResult);
 };

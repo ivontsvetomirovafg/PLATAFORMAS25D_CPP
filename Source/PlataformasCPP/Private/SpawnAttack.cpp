@@ -33,7 +33,7 @@ void ASpawnAttack::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	FVector location = GetActorLocation(); // Get Actor Location
+	FVector location = GetActorLocation(); 
 
 	if (lvl2 == false)
 	{

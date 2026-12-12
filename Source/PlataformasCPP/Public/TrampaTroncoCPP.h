@@ -35,6 +35,7 @@ public:
 	FVector PosB = FVector(0.0f, 300.0f, 0.0f);
 	FVector PosInicial;
 	
+	bool golpeando = false;
 	float tronco = 0.0f;
 	UPROPERTY(EditAnywhere)
 	float velocidad = 0.33f;

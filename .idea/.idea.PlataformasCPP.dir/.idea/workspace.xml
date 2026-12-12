@@ -15,31 +15,24 @@
   <component name="ChangeListManager">
     <list default="true" id="6d5193c9-4761-4713-bbc9-c914be9b1d0d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.PlataformasCPP.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PlataformasCPP.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/BluePrints/Prota.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluePrints/Prota.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Config/DefaultEngine.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEngine.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/BluePrints/Enemy2.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluePrints/Enemy2.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/BluprintCPP/CharacterCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluprintCPP/CharacterCPP.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/BluprintCPP/CoinCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluprintCPP/CoinCPP.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/BluprintCPP/DiamondCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluprintCPP/DiamondCPP.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/BluprintCPP/Enemy2CPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluprintCPP/Enemy2CPP.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/BluprintCPP/EnemyCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluprintCPP/EnemyCPP.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/UI/CPP/GameOverCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/UI/CPP/GameOverCPP.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/UI/CPP/MainMenuCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/UI/CPP/MainMenuCPP.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/UI/CPP/WinWidggetCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/UI/CPP/WinWidggetCPP.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/DiamondCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/DiamondCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Lvl/Lvl1.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Lvl/Lvl1.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Lvl/Lvl2.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Lvl/Lvl2.umap" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/Enemy2CPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/Enemy2CPP.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/EnemyCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/EnemyCPP.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/GameOverWidgetCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/GameOverWidgetCPP.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/Lvl1CPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/Lvl1CPP.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MainMenuWidgetCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MainMenuWidgetCPP.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MyCharacterCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MyCharacterCPP.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/PauseWidgetCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/PauseWidgetCPP.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/WinWidgetCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/WinWidgetCPP.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/DiamondCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/DiamondCPP.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/GameOverWidgetCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/GameOverWidgetCPP.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/Lvl1CPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/Lvl1CPP.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/MainMenuWidgetCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/MainMenuWidgetCPP.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/SpawnAttack.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/SpawnAttack.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TrampaTroncoCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TrampaTroncoCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TrampaTroncoHorizontalCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TrampaTroncoHorizontalCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TroncosHorizontalCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TroncosHorizontalCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/Enemy2CPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/Enemy2CPP.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/MyCharacterCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/MyCharacterCPP.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/PauseWidgetCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/PauseWidgetCPP.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/WinWidgetCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/WinWidgetCPP.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/TrampaTroncoCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/TrampaTroncoCPP.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/TrampaTroncoHorizontalCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/TrampaTroncoHorizontalCPP.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/TroncosHorizontalCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/TroncosHorizontalCPP.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,29 +48,32 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Private/GameOverWidgetCPP.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Private/Lvl1CPP.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Private/Lvl2CPP.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Private/MyMainMenuCPP.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Private/PauseWidgetCPP.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Public/Lvl2CPP.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Public/PauseWidgetCPP.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/PlataformasCPP/Public/WinWidget2CPP.h" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2874173961011508" />
-      <entry key="MS500" value="2.206450228126939" />
-      <entry key="S2" value="2.7494553972446543" />
-      <entry key="S5" value="2.8945895818713474" />
-      <entry key="S10" value="2.946383983805563" />
-      <entry key="S30" value="2.981921189744871" />
-      <entry key="S60" value="2.990950902704175" />
-      <entry key="M2" value="3.001617760095138" />
-      <entry key="M5" value="3.2947477612681397" />
-      <entry key="M10" value="4.186497731232587" />
-      <entry key="M15" value="4.929805139982284" />
-      <entry key="M30" value="7.075718271082779" />
-      <entry key="H1" value="15.69976719843623" />
-      <entry key="H2" value="37.3887147733083" />
-      <entry key="H4" value="66.34870303661086" />
-      <entry key="D1" value="114.74644162381772" />
-      <entry key="W1" value="126.84081053714563" />
+      <entry key="MS100" value="1.5105380482224562" />
+      <entry key="MS500" value="2.4137051981116127" />
+      <entry key="S2" value="9.130341561822972" />
+      <entry key="S5" value="15.735806589063841" />
+      <entry key="S10" value="19.321462736024124" />
+      <entry key="S30" value="22.325804501269925" />
+      <entry key="S60" value="23.417180892236512" />
+      <entry key="M2" value="24.48838838365989" />
+      <entry key="M5" value="25.699365726558113" />
+      <entry key="M10" value="26.283896652149338" />
+      <entry key="M15" value="26.506524100972857" />
+      <entry key="M30" value="26.77790014897411" />
+      <entry key="H1" value="27.940420509109707" />
+      <entry key="H2" value="36.61997408741032" />
+      <entry key="H4" value="60.85947968597558" />
+      <entry key="D1" value="130.86016281882107" />
+      <entry key="W1" value="153.7061383971319" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -85,37 +81,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="8.946977699383774E-159" />
-      <entry key="S60" value="9.458846493829927E-80" />
-      <entry key="M2" value="3.0755240036391765E-40" />
-      <entry key="M5" value="1.5695644370022235E-16" />
-      <entry key="M10" value="1.3037598696413992E-8" />
-      <entry key="M15" value="6.244247249326457E-6" />
-      <entry key="M30" value="0.004459285711819649" />
-      <entry key="H1" value="0.18237072777917734" />
-      <entry key="H2" value="1.3514081997639011" />
-      <entry key="H4" value="3.8123079322701576" />
-      <entry key="D1" value="9.205060683734668" />
-      <entry key="W1" value="10.723196940993168" />
+      <entry key="S30" value="5.349122614294443E-305" />
+      <entry key="S60" value="7.313769626050921E-153" />
+      <entry key="M2" value="8.552058647471834E-77" />
+      <entry key="M5" value="3.7448960726231204E-31" />
+      <entry key="M10" value="6.368364592174597E-16" />
+      <entry key="M15" value="8.343859153461309E-11" />
+      <entry key="M30" value="1.6300793120095647E-5" />
+      <entry key="H1" value="0.01102622497828868" />
+      <entry key="H2" value="0.33229393057930756" />
+      <entry key="H4" value="1.8904095487275194" />
+      <entry key="D1" value="8.189448273904949" />
+      <entry key="W1" value="10.545596198244722" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.2101422053990432" />
-      <entry key="MS500" value="2.181359332526196" />
-      <entry key="S2" value="2.741562350908881" />
-      <entry key="S5" value="2.8912542225626487" />
-      <entry key="S10" value="2.9446843225316104" />
-      <entry key="S30" value="2.9813473031207938" />
-      <entry key="S60" value="2.990662841903776" />
-      <entry key="M2" value="3.0014408977540543" />
-      <entry key="M5" value="3.2942163577289705" />
-      <entry key="M10" value="4.185673477291192" />
-      <entry key="M15" value="4.928991094020714" />
-      <entry key="M30" value="7.079465865192748" />
-      <entry key="H1" value="15.881159586916691" />
-      <entry key="H2" value="38.73845066266612" />
-      <entry key="H4" value="70.1591255122074" />
-      <entry key="D1" value="123.9508359472492" />
-      <entry key="W1" value="137.56389860254924" />
+      <entry key="MS100" value="1.3965364246491412" />
+      <entry key="MS500" value="2.3772557016562113" />
+      <entry key="S2" value="9.098543844652731" />
+      <entry key="S5" value="15.714652839442467" />
+      <entry key="S10" value="19.30863660785443" />
+      <entry key="S30" value="22.32073647462328" />
+      <entry key="S60" value="23.413727253601458" />
+      <entry key="M2" value="24.485605061980547" />
+      <entry key="M5" value="25.697633050439716" />
+      <entry key="M10" value="26.28286852002276" />
+      <entry key="M15" value="26.50579670270551" />
+      <entry key="M30" value="26.777524753696273" />
+      <entry key="H1" value="27.951165792307627" />
+      <entry key="H2" value="36.95170972434432" />
+      <entry key="H4" value="62.748856997547335" />
+      <entry key="D1" value="139.04899585047542" />
+      <entry key="W1" value="164.25162411268454" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">

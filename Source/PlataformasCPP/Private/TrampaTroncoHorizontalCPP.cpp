@@ -74,30 +74,40 @@ void ATrampaTroncoHorizontalCPP::Tick(float DeltaTime)
 void ATrampaTroncoHorizontalCPP::TroncoBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor,
 	UPrimitiveComponent* otherComponent, int otherBodyIndex, bool fromSweep, const FHitResult& sweepResult)
 {
-	if (IsValid (prota))
+	if (!IsValid(prota) || otherComponent != prota->GetCapsuleComponent())
 	{
-		if (prota->death)
-		{
-			return;
-		}
-		prota->TakeDamg(20.0f);
-		prota->DisableInput(UGameplayStatics::GetPlayerController(this, 0));
-		alpha = 0.0f;
-		DesplazarPlayer();
+		return;
 	}
+
+	if (prota->death || golpeando)
+	{
+		return;
+	}
+
+	golpeando = true;
+	prota->TakeDamg(20.0f);
+	prota->DisableInput(UGameplayStatics::GetPlayerController(this, 0));
+	alpha = 0.0f;
+	DesplazarPlayer();
 }
 
 void ATrampaTroncoHorizontalCPP::DesplazarPlayer()
 {
-	if (IsValid (prota))
+	if (IsValid(prota))
 	{
 		alpha = alpha + 0.2f;
+		float distancia = 50.0f;
 		
+		if (lvl2 == true)
+		{
+			distancia = -50.0f; // para empujar el lado contrario
+		}
+
 		FVector posActual = prota->GetActorLocation();
-		FVector posFinal = FVector(posActual.X, posActual.Y + 50.0f, posActual.Z);
-		FVector nuevaPos = FMath::Lerp(posActual, posFinal, alpha); // Lerp (Vector)
-		
-		prota->SetActorLocation(nuevaPos); // Set Actor Location
+		FVector posFinal = FVector(posActual.X, posActual.Y + distancia, posActual.Z);
+		FVector nuevaPos = FMath::Lerp(posActual, posFinal, alpha);
+
+		prota->SetActorLocation(nuevaPos);
 		GetWorldTimerManager().SetTimer(timerDesplazar, this, &ATrampaTroncoHorizontalCPP::DespuesDelay, 0.02f, false);
 	}
 }
@@ -110,6 +120,7 @@ void ATrampaTroncoHorizontalCPP::DespuesDelay()
 	}
 	else
 	{
+		golpeando = false;
 		if (IsValid (prota))
 		{
 			if (!prota->death)

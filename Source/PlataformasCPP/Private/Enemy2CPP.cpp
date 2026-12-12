@@ -10,6 +10,7 @@
 #include "Components/SphereComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Perception/PawnSensingComponent.h"
+#include "SpawnAttack.h"
 
 // Sets default values
 AEnemy2CPP::AEnemy2CPP()
@@ -107,6 +108,10 @@ void AEnemy2CPP::SpawnAttack()
 	}
 	
 	ASpawnAttack* bolaInstanciada = GetWorld()-> SpawnActor <ASpawnAttack> (bolaAttack, manoDisparo->GetComponentLocation(), manoDisparo->GetComponentRotation());
+	if (IsValid(bolaInstanciada))
+	{
+		bolaInstanciada->lvl2 = lvl2Enemy; //Set Lvl2 de la bola
+	}
 	GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemy2CPP::EndAttack, attackCooldown);
 	
 	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();

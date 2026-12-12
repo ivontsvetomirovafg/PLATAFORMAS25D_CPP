@@ -141,6 +141,8 @@ public:
 	UPROPERTY(EditAnywhere, Category = Audio)
 	USoundBase* airPunchSFX;
 	
+	UPROPERTY(EditAnywhere, Category = Audio)
+	float musicVolume = 0.8f;
 	UPROPERTY(VisibleAnywhere, Category = Audio)
 	UAudioComponent* musicComponent;
 	UPROPERTY(EditAnywhere, Category = Audio)

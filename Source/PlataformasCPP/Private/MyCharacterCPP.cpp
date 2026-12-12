@@ -46,7 +46,7 @@ AMyCharacterCPP::AMyCharacterCPP()
 	musicComponent = CreateDefaultSubobject<UAudioComponent>("Music");
 	musicComponent->SetupAttachment(RootComponent);
 	musicComponent->bAutoActivate = false;
-	musicComponent->bAllowSpatialization = false;
+	//musicComponent->bAllowSpatialization = false; 
 }
 
 // Called when the game starts or when spawned
@@ -54,6 +54,7 @@ void AMyCharacterCPP::BeginPlay()
 {
 	Super::BeginPlay();
 	DeactivateColliders();
+	musicComponent->SetVolumeMultiplier(musicVolume);
 	
 	if (IsValid(musicComponent))
 	{
@@ -529,7 +530,7 @@ void AMyCharacterCPP::Pause(const FInputActionValue& value)
 	{
 		if (IsValid(pausePanel))
 		{
-			pausePanel->RemoveFromParent(); // Quita el panel de la pantalla
+			pausePanel->RemoveFromParent(); 
 		}
 
 		pause = false;
@@ -538,7 +539,7 @@ void AMyCharacterCPP::Pause(const FInputActionValue& value)
 		playerController->bShowMouseCursor = false;      
 		if (IsValid(musicComponent))
 		{
-			musicComponent->SetVolumeMultiplier(1.0f);
+			musicComponent->AdjustVolume(0.2f, musicVolume);
 		}
 
 	}
@@ -559,7 +560,7 @@ void AMyCharacterCPP::Pause(const FInputActionValue& value)
 		playerController->bShowMouseCursor = true; 
 		if (IsValid(musicComponent))
 		{
-			musicComponent->SetVolumeMultiplier(0.2f);
+			musicComponent->AdjustVolume(0.2f, 0.2f);
 		}
 	}             
 }

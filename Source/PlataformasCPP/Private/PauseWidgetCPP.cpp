@@ -50,6 +50,16 @@ void UPauseWidgetCPP::OnRestartButton()
 	{
 		UGameplayStatics::PlaySound2D(this, clickSFX);
 	}
+	
+	UMyGameInstance* myGameInstance = Cast<UMyGameInstance>(GetGameInstance());
+	if (IsValid(myGameInstance))
+	{
+		myGameInstance->lives = 3;
+		myGameInstance->life = 100.0f;
+		myGameInstance->diamantes = 0;
+		myGameInstance->coleccionable = 0;
+	}
+	
 	UGameplayStatics::SetGamePaused(GetWorld(), false);
 	UGameplayStatics::OpenLevel(this, FName(*UGameplayStatics::GetCurrentLevelName(this)));
 }

@@ -70,17 +70,21 @@ void ATrampaTroncoCPP::Tick(float DeltaTime)
 void ATrampaTroncoCPP::TroncoBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor,
 	UPrimitiveComponent* otherComponent, int otherBodyIndex, bool fromSweep, const FHitResult& sweepResult)
 {
-	if (IsValid (prota))
+	if (!IsValid(prota) || otherComponent != prota->GetCapsuleComponent())
 	{
-		if (prota->death)
-		{
-			return;
-		}
-		prota->TakeDamg(20.0f);
-		prota->DisableInput(UGameplayStatics::GetPlayerController(this, 0));
-		alpha = 0.0f;
-		DesplazarPlayer();
+		return;
 	}
+
+	if (prota->death || golpeando)
+	{
+		return;
+	}
+
+	golpeando = true;
+	prota->TakeDamg(20.0f);
+	prota->DisableInput(UGameplayStatics::GetPlayerController(this, 0));
+	alpha = 0.0f;
+	DesplazarPlayer();
 }
 
 void ATrampaTroncoCPP::DesplazarPlayer()
@@ -106,6 +110,7 @@ void ATrampaTroncoCPP::DespuesDelay()
 	}
 	else
 	{
+		golpeando = false;
 		if (IsValid (prota))
 		{
 			if (!prota->death)

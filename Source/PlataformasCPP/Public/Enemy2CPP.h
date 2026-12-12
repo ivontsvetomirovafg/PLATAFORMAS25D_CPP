@@ -44,6 +44,8 @@ public:
 	UPawnSensingComponent* pawnSensing;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components)
 	USphereComponent* manoDisparo;
+	UPROPERTY(EditAnywhere, Category = Variables)
+	bool lvl2Enemy = false;
 	
 	// ANIMS //
 	UPROPERTY(EditAnywhere, Category = Animations)
