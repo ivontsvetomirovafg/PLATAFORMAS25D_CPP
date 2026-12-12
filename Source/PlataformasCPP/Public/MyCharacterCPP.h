@@ -116,6 +116,8 @@ public:
 	UAnimMontage* heavyAttack;
 	UPROPERTY(EditAnywhere, Category = Animations)
 	UAnimMontage* hitMontage;
+	UPROPERTY(EditAnywhere, Category = Animations)
+	UAnimMontage* waterDie;
 	
 	// UI //
 	UPROPERTY(EditAnywhere, Category = UI)
@@ -152,6 +154,8 @@ public:
 	
 	UPROPERTY(EditAnywhere, Category = Audio)
 	USoundBase* gameOverSFX;
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* waterSFX;
 	
 	// TRONCO //
 	float alphaEmpuje = 0.0f;
@@ -184,7 +188,7 @@ public:
 	
 	void ActivateColliders();
 	void DeactivateColliders();
-	void TakeDamg(float _damage);
+	void TakeDamg(float _damage, bool water = false);
 	void RecuperarInputs();
 	void GetCoin();
 	void GetDiamond();

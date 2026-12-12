@@ -102,9 +102,9 @@ void AEnemy2CPP::Attack()
 
 void AEnemy2CPP::SpawnAttack()
 {
-	if (death == true)
+	if (death == true || recibiendoHit == true)
 	{
-		return; 
+		return;
 	}
 	
 	ASpawnAttack* bolaInstanciada = GetWorld()-> SpawnActor <ASpawnAttack> (bolaAttack, manoDisparo->GetComponentLocation(), manoDisparo->GetComponentRotation());
@@ -126,6 +126,12 @@ void AEnemy2CPP::EndAttack()
 	attack = false;
 }
 
+void AEnemy2CPP::EndHit()
+{
+	recibiendoHit = false;
+	attack = false;
+}
+
 void AEnemy2CPP::TakeDamg(float _damage)
 {
 	if (death == true)
@@ -133,9 +139,8 @@ void AEnemy2CPP::TakeDamg(float _damage)
 		return;
 	}
 	
-
-	
 	life -= _damage;
+	recibiendoHit = true;
 	
 	if (life <= 0)
 	{
@@ -166,13 +171,15 @@ void AEnemy2CPP::TakeDamg(float _damage)
 			aiController->StopMovement();
 		}
 	}
+	else if (IsValid(hitEnemyMontage))
+	{
+		GetWorld()->GetTimerManager().ClearTimer(timer); // cancela el ataque pendiente
+		float tiempo = PlayAnimMontage(hitEnemyMontage);
+		GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemy2CPP::EndHit, tiempo);
+	}
 	else
 	{
-		//hit
-		if (IsValid(hitEnemyMontage))
-		{
-			PlayAnimMontage(hitEnemyMontage);
-		}
+		recibiendoHit = false;
 	}
 }
 

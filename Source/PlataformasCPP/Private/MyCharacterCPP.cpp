@@ -54,10 +54,10 @@ void AMyCharacterCPP::BeginPlay()
 {
 	Super::BeginPlay();
 	DeactivateColliders();
-	musicComponent->SetVolumeMultiplier(musicVolume);
 	
 	if (IsValid(musicComponent))
-	{
+	{	
+		musicComponent->SetVolumeMultiplier(musicVolume);
 		FString levelName = UGameplayStatics::GetCurrentLevelName(this);
 		if (levelName == "Lvl1" && IsValid(music1))
 		{
@@ -339,7 +339,7 @@ void AMyCharacterCPP::DeactivateColliders()
 	punchRightCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
-void AMyCharacterCPP::TakeDamg(float _damage)
+void AMyCharacterCPP::TakeDamg(float _damage, bool water)
 {
 	if (death == true)
 	{
@@ -355,8 +355,15 @@ void AMyCharacterCPP::TakeDamg(float _damage)
 	UMyGameInstance* myGameInstance = Cast<UMyGameInstance>(GetGameInstance());
 	if (IsValid(myGameInstance))
 	{
-		myGameInstance->life -= _damage;
-
+		if (water == true)
+		{
+			myGameInstance->life = 0.0f; 
+		}
+		else
+		{
+			myGameInstance->life -= _damage;
+		}
+		
 		if (IsValid(gameplayWidget))
 		{
 			gameplayWidget->UpdateLifeBar();
@@ -366,6 +373,28 @@ void AMyCharacterCPP::TakeDamg(float _damage)
 		{
 			death = true;
 			DisableInput(UGameplayStatics::GetPlayerController(this, 0));
+			float esperaReinicio = 3.0f;
+			
+			if (water == true)
+			{
+				esperaReinicio = 1.3f; 
+
+				springArm->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform); 
+				GetCharacterMovement()->StopMovementImmediately();
+				GetCharacterMovement()->GravityScale = 0.09f; 
+
+				if (IsValid(waterDie))
+				{
+					PlayAnimMontage(waterDie);
+				}
+
+				USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+				if (IsValid(audioManager) && IsValid(waterSFX))
+				{
+					audioManager->PlaySound(waterSFX);
+				}
+			}
+			
 			myGameInstance->lives -= 1;
 			
 			if (IsValid(gameplayWidget))
@@ -379,7 +408,7 @@ void AMyCharacterCPP::TakeDamg(float _damage)
 			}
 			else
 			{
-				GetWorld()->GetTimerManager().SetTimer(timerReiniciar, this, &AMyCharacterCPP::ReiniciarPartida, 3.0f);
+				GetWorld()->GetTimerManager().SetTimer(timerReiniciar, this, &AMyCharacterCPP::ReiniciarPartida, esperaReinicio);
 			}
 		}
 		else if (IsValid(hitMontage))
@@ -394,10 +423,13 @@ void AMyCharacterCPP::TakeDamg(float _damage)
 		}
 	}
 
-	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
-	if (IsValid(audioManager) && IsValid(hitSFX))
+	if (water == false)
 	{
-		audioManager->PlaySound(hitSFX);
+		USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+		if (IsValid(audioManager) && IsValid(hitSFX))
+		{
+			audioManager->PlaySound(hitSFX);
+		}
 	}
 }
 
@@ -483,7 +515,7 @@ void AMyCharacterCPP::PlayAirPunchSound()
 void AMyCharacterCPP::PunchDelaySFX()
 {
 	hitEnemy = false;
-	GetWorld()->GetTimerManager().SetTimer(timerPunchSound, this, &AMyCharacterCPP::PlayAirPunchSound, 0.7f);
+	GetWorld()->GetTimerManager().SetTimer(timerPunchSound, this, &AMyCharacterCPP::PlayAirPunchSound, 0.5f);
 }
 
 void AMyCharacterCPP::GetCoin()

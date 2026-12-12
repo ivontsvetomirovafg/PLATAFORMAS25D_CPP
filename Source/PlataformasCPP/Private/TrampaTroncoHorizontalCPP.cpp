@@ -24,7 +24,7 @@ ATrampaTroncoHorizontalCPP::ATrampaTroncoHorizontalCPP()
 
 	colision = CreateDefaultSubobject<UCapsuleComponent>(TEXT("colision"));
 	colision->SetupAttachment(raiz);
-	colision->SetCapsuleSize(50.0f, 117.0f);
+	colision->SetCapsuleSize(60.0f, 117.0f);
 	colision->SetRelativeRotation(FRotator(90.0f, 0.0f, 0.0f));  
 }
 

@@ -31,6 +31,7 @@ public:
 	float horizontalEnemy2; 
 	
 	bool attack;
+	bool recibiendoHit = false;
 	UPROPERTY(EditAnywhere)
 	float attackDelay = 0.5f;
 	float attackCooldown = 2.5f;
@@ -72,6 +73,7 @@ public:
 	void Attack();
 	void SpawnAttack();
 	void EndAttack();
+	void EndHit();
 	
 	void TakeDamg(float _damage);
 	
