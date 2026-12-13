@@ -9,7 +9,6 @@
 #include "EnhancedInputSubsystems.h"
 #include "Camera/CameraComponent.h"
 #include "Components/SphereComponent.h"
-#include "DSP/BufferDiagnostics.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Animation/AnimMontage.h"
 #include "MyGameInstance.h"
@@ -17,7 +16,6 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Components/AudioComponent.h"
-//#include "EnhancedLocalPlayerSubsystem.h"
 
 // Sets default values
 AMyCharacterCPP::AMyCharacterCPP()
@@ -31,7 +29,7 @@ AMyCharacterCPP::AMyCharacterCPP()
 
 	Camera = CreateDefaultSubobject<UCameraComponent>("Camera"); //creas la cam
 	Camera->SetupAttachment(springArm, USpringArmComponent::SocketName); //esto le indica dónde queremos la cam. 
-	GetCharacterMovement()->bConstrainToPlane = true; //para el Plane Constrain del tick
+	GetCharacterMovement()->bConstrainToPlane = true; //para que se mueva solo en 2.5D
 	
 	punchLeftCollider = CreateDefaultSubobject<USphereComponent>("Left punch");
 	punchRightCollider = CreateDefaultSubobject<USphereComponent>("Right punch");
@@ -45,8 +43,7 @@ AMyCharacterCPP::AMyCharacterCPP()
 	
 	musicComponent = CreateDefaultSubobject<UAudioComponent>("Music");
 	musicComponent->SetupAttachment(RootComponent);
-	musicComponent->bAutoActivate = false;
-	//musicComponent->bAllowSpatialization = false; 
+	musicComponent->bAutoActivate = false; //para que empiece en el Play.
 }
 
 // Called when the game starts or when spawned
@@ -55,7 +52,7 @@ void AMyCharacterCPP::BeginPlay()
 	Super::BeginPlay();
 	DeactivateColliders();
 	
-	if (IsValid(musicComponent))
+	if (IsValid(musicComponent)) //musica según el lvl
 	{	
 		musicComponent->SetVolumeMultiplier(musicVolume);
 		FString levelName = UGameplayStatics::GetCurrentLevelName(this);
@@ -77,6 +74,7 @@ void AMyCharacterCPP::BeginPlay()
 		return;
 	}
 	
+	//mapping context (teclas --> acciones)
 	UEnhancedInputLocalPlayerSubsystem* subsystem = 
 		ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(playerController->GetLocalPlayer());
 	
@@ -84,11 +82,7 @@ void AMyCharacterCPP::BeginPlay()
 	{
 		return;
 	}
-	subsystem->AddMappingContext(mappingContext, 0);
-	
-	//DEBUG
-	//UE_LOG(LogTemp, Log, TEXT("Antonio va a pescar")); --> Log de consola
-	//GEngine->AddOnScreenDebugMessage(-1,10.0f,FColor::Red,TEXT("BeginPlay del player"));
+	subsystem->AddMappingContext(mappingContext, 0); 
 	
 	if (IsValid(punchLeftCollider) && IsValid(punchRightCollider))
 	{
@@ -117,14 +111,15 @@ void AMyCharacterCPP::BeginPlay()
 void AMyCharacterCPP::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	
 	if (GetCharacterMovement()->IsFalling()==false)
 	{
 		jumping = false;
 	}
-	//Revisar (update + movimiento giro)
+	
     springArm->SetWorldRotation(FRotator(0.0f, anguloCamino - 90.0f, 0.0f));
 
-    const FRotator pathRotation(0.0f, anguloCamino, 0.0f);
+    const FRotator pathRotation(0.0f, anguloCamino, 0.0f); 
     const FVector planeNormal = pathRotation.RotateVector(FVector::RightVector);
     GetCharacterMovement()->SetPlaneConstraintNormal(planeNormal);
 }
@@ -139,10 +134,11 @@ void AMyCharacterCPP::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 	{
 		return;
 	}
+	
+	//BindAction --> Relaciona la accion input y la función (seteamos)
 	enhancedComponent->BindAction(moveAction, ETriggerEvent::Triggered, this, &AMyCharacterCPP::Move); //Bind --> Relaciona el input action con nuestro método. 
 	enhancedComponent->BindAction(moveAction, ETriggerEvent::Completed, this, &AMyCharacterCPP::StopMove);
 	enhancedComponent->BindAction(jumpAction, ETriggerEvent::Started, this, &AMyCharacterCPP::Jumping);
-	//enhancedComponent->BindAction(jumpAction, ETriggerEvent::Completed, this, &AMyCharacterCPP::StopJumping);
 	enhancedComponent->BindAction(punchAction, ETriggerEvent::Started, this, &AMyCharacterCPP::Punch);
 	enhancedComponent->BindAction(heavyPunchAction, ETriggerEvent::Started, this, &AMyCharacterCPP::HeavyPunch);
 	enhancedComponent->BindAction(pauseAction, ETriggerEvent::Started, this, &AMyCharacterCPP::Pause);
@@ -186,19 +182,13 @@ void AMyCharacterCPP::Jumping(const FInputActionValue& value)
 
 	Jump();
 	jumping = true;
-
+	
 	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
 	if (IsValid(audioManager) && IsValid(jumpSFX))
 	{
 		audioManager->PlaySound(jumpSFX);
 	}
 }
-
-/*void AMyCharacterCPP::StopJumping(const FInputActionValue& value)
-{
-	GEngine->AddOnScreenDebugMessage(-1,10.0f,FColor::Red,TEXT("StopJumping"));
-	jumping = false;
-}*/
 
 void AMyCharacterCPP::Punch(const FInputActionValue& value)
 {
@@ -235,7 +225,13 @@ void AMyCharacterCPP::HeavyPunch(const FInputActionValue& value)
 
 	heavyPunching = true;
 	PlayAnimMontage(heavyAttack);
-	PunchDelaySFX();
+	
+	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+	if (IsValid(audioManager) && IsValid(heavyPunchSFX))
+	{
+		audioManager->PlaySound(heavyPunchSFX);
+	}
+	
 	GetWorld()->GetTimerManager().SetTimer(timer, this, &AMyCharacterCPP::EndHeavyPunch,
 		heavyAttack->GetPlayLength());
 }
@@ -247,7 +243,7 @@ void AMyCharacterCPP::ContinueCombo()
 		return;
 	}
 
-	if (combo <= currentPunch)
+	if (combo <= currentPunch) //si no se vuelve a pulsar acaba el combo
 	{
 		combo = 0;
 		currentPunch = 0;
@@ -320,7 +316,7 @@ void AMyCharacterCPP::OnPunchBeginOverlap(UPrimitiveComponent* overlappedCOmpone
 		enemy2->TakeDamg(DamageTotal);
 	}
 	
-	if ((IsValid(enemy) || IsValid(enemy2)) && !hitEnemy)
+	if ((IsValid(enemy) || IsValid(enemy2)) && !hitEnemy && heavyPunching == false)
 	{
 		hitEnemy = true;
 		PlayPunchSound();
@@ -449,7 +445,6 @@ void AMyCharacterCPP::ReiniciarPartida()
 		myGameInstance->coleccionable = 0;
 		death = false;
 
-		// Get Current Level Name + Open Level
 		UGameplayStatics::OpenLevel(this, FName(*UGameplayStatics::GetCurrentLevelName(this)));
 	}
 }
@@ -486,13 +481,17 @@ void AMyCharacterCPP::GameOver()
 
 void AMyCharacterCPP::PlayPunchSound()
 {
-	if (!punchSFX.IsValidIndex(currentPunch - 1))
+	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
+	if (!IsValid(audioManager))
 	{
 		return;
 	}
 
-	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
-	if (IsValid(audioManager) && IsValid(punchSFX[currentPunch - 1]))
+	if (!punchSFX.IsValidIndex(currentPunch - 1))
+	{
+		return;
+	}
+	if (IsValid(punchSFX[currentPunch - 1]))
 	{
 		audioManager->PlaySound(punchSFX[currentPunch - 1]);
 	}
@@ -566,8 +565,8 @@ void AMyCharacterCPP::Pause(const FInputActionValue& value)
 		}
 
 		pause = false;
-		UGameplayStatics::SetGamePaused(GetWorld(), false);   // El juego vuelve a correr
-		playerController->SetInputMode(FInputModeGameOnly()); // Los controles vuelven al personaje
+		UGameplayStatics::SetGamePaused(GetWorld(), false); 
+		playerController->SetInputMode(FInputModeGameOnly()); //el input vuelve
 		playerController->bShowMouseCursor = false;      
 		if (IsValid(musicComponent))
 		{
@@ -588,7 +587,7 @@ void AMyCharacterCPP::Pause(const FInputActionValue& value)
 
 		pause = true;
 		UGameplayStatics::SetGamePaused(GetWorld(), true);      
-		playerController->SetInputMode(FInputModeGameAndUI());   // Teclado y botones funcionan a la vez
+		playerController->SetInputMode(FInputModeGameAndUI());  
 		playerController->bShowMouseCursor = true; 
 		if (IsValid(musicComponent))
 		{
@@ -603,15 +602,12 @@ void AMyCharacterCPP::RecibirEmpuje(AActor* tronco)
     troncoEmpuje = tronco;
     alphaEmpuje = 0.0f;
 
-    // Set Alpha = Alpha + 0.2
     alphaEmpuje = alphaEmpuje + 0.2f;
 
-    // Lerp: de mi posicion a mi posicion con -50 en X
     FVector posActual = GetActorLocation();
     FVector posFinal = FVector(posActual.X - 50.0f, posActual.Y, posActual.Z);
     SetActorLocation(FMath::Lerp(posActual, posFinal, alphaEmpuje));
 
-    // Delay 0.02
     GetWorld()->GetTimerManager().SetTimer(timerEmpuje, this, &AMyCharacterCPP::DespuesEmpuje, 0.02f);
 }
 
@@ -619,7 +615,6 @@ void AMyCharacterCPP::DespuesEmpuje()
 {
     if (alphaEmpuje < 1.0f)
     {
-       // se repite (como el Branch True del Blueprint)
        alphaEmpuje = alphaEmpuje + 0.2f;
        FVector posActual = GetActorLocation();
        FVector posFinal = FVector(posActual.X - 50.0f, posActual.Y, posActual.Z);

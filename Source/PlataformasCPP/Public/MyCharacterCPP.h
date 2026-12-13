@@ -39,13 +39,16 @@ public:
 	bool heavyPunching = false;
 	float maxLife = 100.0f;
 	
-	bool jumping;		
-	bool death;
+	bool jumping = false;		
+	bool death = false;
 	bool hitEnemy = false;
 	float horizontal; 
 	
 	UPROPERTY(EditAnywhere, Category = Variables)
 	float damage = 20;	
+	
+	UPROPERTY(EditAnywhere, Category = Variables)
+	float heavyDamage = 5.0f;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Movement)
 	float anguloCamino = 0.0f; 
@@ -55,10 +58,8 @@ public:
 	
 	// TIMERS //
 	FTimerHandle timer;
-	FTimerHandle timerHit; 
 	FTimerHandle timerReiniciar;
 	FTimerHandle timerPunchSound;
-	
 	FTimerHandle timerLives;
 	FTimerHandle timerLifeBar;
 	FTimerHandle timerCoinsText;
@@ -77,9 +78,6 @@ public:
 	UPROPERTY(EditAnywhere, Category = Components)
 	USphereComponent* punchRightCollider;
 	
-	UPROPERTY(EditAnywhere, Category = Variables)
-	float heavyDamage = 5.0f;
-	
 	// INPUTS // 
 	UPROPERTY(EditAnywhere, Category = Input)
 	UInputMappingContext* mappingContext;
@@ -96,10 +94,10 @@ public:
 	UPROPERTY(EditAnywhere, Category = Input)
 	UInputAction* heavyPunchAction;
 	
-	// PAUSE //
 	UPROPERTY(EditAnywhere, Category = Input)
 	UInputAction* pauseAction;
 	
+	// PAUSE //	
 	UPROPERTY()
 	UPauseWidgetCPP* pausePanel;
 
@@ -121,7 +119,7 @@ public:
 	
 	// UI //
 	UPROPERTY(EditAnywhere, Category = UI)
-	TSubclassOf<UMyUserWidgetCPP> myUserWidgetCPPClass; //Esto es para un objeto que no existe en el mundo
+	TSubclassOf<UMyUserWidgetCPP> myUserWidgetCPPClass; // la clase (no existe en el mundo)
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UI)
 	TSubclassOf<UGameOverWidgetCPP> gameOverWidgetClass;
@@ -130,18 +128,23 @@ public:
 	TSubclassOf<UPauseWidgetCPP> pauseWidgetClass;
 	
 	UPROPERTY(EditAnywhere, Category = UI)
-	UMyUserWidgetCPP* gameplayWidget; //Esto coge un objeto
+	UMyUserWidgetCPP* gameplayWidget; // coge el objeto ya creado
 	
 	// AUDIO //
 	UPROPERTY(EditAnywhere, Category = Audio)
 	USoundBase* jumpSFX;
 	UPROPERTY(EditAnywhere, Category = Audio)
 	USoundBase* hitSFX;
-
 	UPROPERTY(EditAnywhere, Category = Audio)
-	TArray<USoundBase*> punchSFX;
+	TArray<USoundBase*> punchSFX; 
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* heavyPunchSFX;
 	UPROPERTY(EditAnywhere, Category = Audio)
 	USoundBase* airPunchSFX;
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* gameOverSFX;
+	UPROPERTY(EditAnywhere, Category = Audio)
+	USoundBase* waterSFX;
 	
 	UPROPERTY(EditAnywhere, Category = Audio)
 	float musicVolume = 0.8f;
@@ -151,11 +154,6 @@ public:
 	USoundBase* music1;
 	UPROPERTY(EditAnywhere, Category = Audio)
 	USoundBase* music2;
-	
-	UPROPERTY(EditAnywhere, Category = Audio)
-	USoundBase* gameOverSFX;
-	UPROPERTY(EditAnywhere, Category = Audio)
-	USoundBase* waterSFX;
 	
 	// TRONCO //
 	float alphaEmpuje = 0.0f;
@@ -177,10 +175,9 @@ public:
 	void Jumping (const FInputActionValue& value);
 	void Punch (const FInputActionValue& value);
 	void HeavyPunch (const FInputActionValue& value);
-	void ContinueCombo();	
-	void Pause (const FInputActionValue& value);;
+	void ContinueCombo();		
 	void EndHeavyPunch();
-	//void StopJumping (const FInputActionValue& value);
+	void Pause (const FInputActionValue& value);
 	
 	UFUNCTION()
 	void OnPunchBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AActor* otherActor, 

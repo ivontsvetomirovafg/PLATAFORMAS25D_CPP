@@ -76,20 +76,6 @@ void AEnemyCPP::Follow(AMyCharacterCPP* player)
 	}
 }
 
-// Called every frame
-void AEnemyCPP::Tick(float DeltaTime)
-{
-	Super::Tick(DeltaTime);
-
-}
-
-// Called to bind functionality to input
-void AEnemyCPP::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
-{
-	Super::SetupPlayerInputComponent(PlayerInputComponent);
-
-}
-
 void AEnemyCPP::OnMoveCompleted(FAIRequestID aiID, EPathFollowingResult::Type result)
 {
 	if (result == EPathFollowingResult::Success)
@@ -115,11 +101,6 @@ void AEnemyCPP::Combat()
 		duration = PlayAnimMontage(punchEnemyMontage);
 	}
 
-	/*if (IsValid(punchEnemySFX))
-	{
-		UGameplayStatics::PlaySoundAtLocation(this, punchEnemySFX, GetActorLocation());
-	}*/
-
 	GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemyCPP::EndPunch, duration + attackCooldown);
 }
 
@@ -144,8 +125,8 @@ void AEnemyCPP::OnPunchBeginOverlap(UPrimitiveComponent* overlappedCOmponent, AA
 		{
 			audioManager->PlaySound(punchEnemySFX);
 		}
+		
 		player->TakeDamg(damage);	
-
 		hasHit = true;
 	}
 }
@@ -183,7 +164,6 @@ void AEnemyCPP::TakeDamg(float _damage)
 		{
 			StopAnimMontage(hitEnemyMontage);
 		}
-		
 		if (IsValid(punchEnemyMontage))
 		{
 			StopAnimMontage(punchEnemyMontage);
@@ -194,7 +174,6 @@ void AEnemyCPP::TakeDamg(float _damage)
 		{
 			audioManager->PlaySound(enemyDamageSFX);
 		}
-		//UGameplayStatics::PlaySoundAtLocation(this, enemyDamageSFX, GetActorLocation());
 
 		AAIController* aiController = Cast<AAIController>(GetController());
 		if (IsValid(aiController))
@@ -202,16 +181,22 @@ void AEnemyCPP::TakeDamg(float _damage)
 			aiController->StopMovement();
 		}
 	}
-	else
+	else if (IsValid(hitEnemyMontage))
 	{
-		//hit
-		if (IsValid(hitEnemyMontage))
-		{
-			PlayAnimMontage(hitEnemyMontage);
-		}
+		PlayAnimMontage(hitEnemyMontage);
 	}
 }
 
+// Called every frame
+void AEnemyCPP::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
 
+}
 
+// Called to bind functionality to input
+void AEnemyCPP::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
+}

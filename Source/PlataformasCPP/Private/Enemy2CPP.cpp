@@ -10,7 +10,6 @@
 #include "Components/SphereComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Perception/PawnSensingComponent.h"
-#include "SpawnAttack.h"
 
 // Sets default values
 AEnemy2CPP::AEnemy2CPP()
@@ -49,7 +48,6 @@ void AEnemy2CPP::OnVerPawn(APawn* pawn)
 	}
 	
 	AMyCharacterCPP* player = Cast<AMyCharacterCPP>(pawn);
- 	
 	if (!IsValid(player) || player->death == true)
 	{
 		return;
@@ -86,16 +84,10 @@ void AEnemy2CPP::Attack()
 
 	attack = true;
 	
-	float duration = 0.0f;
 	if (IsValid(attackEnemyMontage))
 	{
-		duration = PlayAnimMontage(attackEnemyMontage);
+		PlayAnimMontage(attackEnemyMontage);
 	}
-	
-	/*if (IsValid(attackEnemySFX))
-	{
-		UGameplayStatics::PlaySoundAtLocation(this, attackEnemySFX, GetActorLocation());
-	}*/
 
 	GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemy2CPP::SpawnAttack, attackDelay);
 }
@@ -107,11 +99,13 @@ void AEnemy2CPP::SpawnAttack()
 		return;
 	}
 	
-	ASpawnAttack* bolaInstanciada = GetWorld()-> SpawnActor <ASpawnAttack> (bolaAttack, manoDisparo->GetComponentLocation(), manoDisparo->GetComponentRotation());
+	ASpawnAttack* bolaInstanciada = GetWorld()-> SpawnActor <ASpawnAttack> (bolaAttack, 
+		manoDisparo->GetComponentLocation(), manoDisparo->GetComponentRotation());
 	if (IsValid(bolaInstanciada))
 	{
-		bolaInstanciada->lvl2 = lvl2Enemy; //Set Lvl2 de la bola
+		bolaInstanciada->lvl2 = lvl2Enemy; 
 	}
+	
 	GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemy2CPP::EndAttack, attackCooldown);
 	
 	USubManager* audioManager = GetGameInstance()->GetSubsystem<USubManager>();
@@ -163,7 +157,6 @@ void AEnemy2CPP::TakeDamg(float _damage)
 		{
 			audioManager->PlaySound(enemyDamageSFX);
 		}
-		//UGameplayStatics::PlaySoundAtLocation(this, enemyDamageSFX, GetActorLocation());
 
 		AAIController* aiController = Cast<AAIController>(GetController());
 		if (IsValid(aiController))
@@ -173,7 +166,7 @@ void AEnemy2CPP::TakeDamg(float _damage)
 	}
 	else if (IsValid(hitEnemyMontage))
 	{
-		GetWorld()->GetTimerManager().ClearTimer(timer); // cancela el ataque pendiente
+		GetWorld()->GetTimerManager().ClearTimer(timer); //cancela el ataque pendiente
 		float tiempo = PlayAnimMontage(hitEnemyMontage);
 		GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemy2CPP::EndHit, tiempo);
 	}

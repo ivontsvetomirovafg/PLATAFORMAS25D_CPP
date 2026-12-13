@@ -10,6 +10,11 @@
 #include "Perception/PawnSensingComponent.h"
 #include "Enemy2CPP.generated.h"
 
+class AMyCharacterCPP;
+class USphereComponent;
+class UAnimMontage;
+class USoundBase;
+
 UCLASS()
 class PLATAFORMASCPP_API AEnemy2CPP : public ACharacter
 {
@@ -25,19 +30,23 @@ protected:
 
 public:	
 	bool death = false;  
-	
-	float life = 100;
-	float damage = 10;
-	float horizontalEnemy2; 
-	
 	bool attack;
 	bool recibiendoHit = false;
+	
+	float life = 100;	
+	float damage = 10;
+	float horizontalEnemy2; 
+	float attackCooldown = 2.5f;
+	
 	UPROPERTY(EditAnywhere)
 	float attackDelay = 0.5f;
-	float attackCooldown = 2.5f;
+	
+	UPROPERTY(EditAnywhere, Category = Variables)
+	bool lvl2Enemy = false;
 	
 	UPROPERTY(EditAnywhere, Category = Components)
 	TSubclassOf<ASpawnAttack> bolaAttack;
+	
 	FTimerHandle timer;
 	
 	// COMPONENTES //
@@ -45,8 +54,6 @@ public:
 	UPawnSensingComponent* pawnSensing;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components)
 	USphereComponent* manoDisparo;
-	UPROPERTY(EditAnywhere, Category = Variables)
-	bool lvl2Enemy = false;
 	
 	// ANIMS //
 	UPROPERTY(EditAnywhere, Category = Animations)
