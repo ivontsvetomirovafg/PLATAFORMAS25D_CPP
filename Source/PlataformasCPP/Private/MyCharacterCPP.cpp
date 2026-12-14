@@ -175,7 +175,7 @@ void AMyCharacterCPP::StopMove()
 
 void AMyCharacterCPP::Jumping(const FInputActionValue& value)
 {
-	if (combo >= 1 || heavyPunching == true || jumping == true || !CanJump())
+	if (combo >= 1 || heavyPunching == true || jumping == true)
 	{
 		return;
 	}
