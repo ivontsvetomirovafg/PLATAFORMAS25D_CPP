@@ -48,11 +48,11 @@ void ATriggerCambioCamCPP::OnCamTriggerBeginOverlap(UPrimitiveComponent* overlap
 
 	if (player->anguloCamino == anguloAntes)
 	{
-		player->anguloCamino = nuevoAngulo;  // True
+		player->anguloCamino = nuevoAngulo; 
 	}
 	else
 	{
-		player->anguloCamino = anguloAntes;  // False
+		player->anguloCamino = anguloAntes;  
 	}
 	player->SetActorLocation(collider->GetComponentLocation());
 }

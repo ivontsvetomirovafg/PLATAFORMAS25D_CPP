@@ -60,8 +60,8 @@ void ALvl2CPP::Win(UPrimitiveComponent* overlappedComponent, AActor* otherActor,
 			widget->AddToViewport();
 		}
 	}
-
 	prota->DisableInput(playerController);
+	prota->horizontal = 0.0f;
 
 	if (IsValid(playerController)) 
 	{

@@ -15,6 +15,7 @@ ATroncosHorizontalCPP::ATroncosHorizontalCPP()
 
 	meshTronco = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("meshTronco"));
 	SetRootComponent(meshTronco);
+	meshTronco->SetRelativeScale3D(FVector(0.6f, 0.6f, 0.6f));
 	meshTronco->SetRelativeRotation(FRotator(90.0f, 90.0f, 0.0f));  
 
 	colision = CreateDefaultSubobject<UCapsuleComponent>(TEXT("colision"));

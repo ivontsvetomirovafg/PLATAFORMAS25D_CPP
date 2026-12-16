@@ -43,7 +43,7 @@ void APlataformaCPP::Tick(float DeltaTime)
 	}
 	else if (tiempo < 3.0f)
 	{
-		platf = 1.0f;                    
+		platf = 1.0f; //espera en B            
 	}
 	else if (tiempo < 5.0f)
 	{
@@ -51,7 +51,7 @@ void APlataformaCPP::Tick(float DeltaTime)
 	}
 	else
 	{
-		platf = 0.0f;                        
+		platf = 0.0f; //espera en A                      
 	}
 
 	// Movimiento de A a B  //

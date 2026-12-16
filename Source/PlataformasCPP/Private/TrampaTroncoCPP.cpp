@@ -7,7 +7,6 @@
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h" 
 #include "Components/CapsuleComponent.h"
-#include "Components/TimelineComponent.h"
 
 
 // Sets default values
@@ -97,7 +96,7 @@ void ATrampaTroncoCPP::DesplazarPlayer()
 		FVector posFinal = FVector(posActual.X + 50.0f, posActual.Y, posActual.Z);
 		FVector nuevaPos = FMath::Lerp(posActual, posFinal, alpha); // Lerp (Vector)
 		
-		prota->SetActorLocation(nuevaPos); // Set Actor Location
+		prota->SetActorLocation(nuevaPos); 
 		GetWorldTimerManager().SetTimer(timerDesplazar, this, &ATrampaTroncoCPP::DespuesDelay, 0.02f, false);
 	}
 }

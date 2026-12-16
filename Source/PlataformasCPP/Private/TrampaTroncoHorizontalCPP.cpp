@@ -7,7 +7,6 @@
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h" 
 #include "Components/CapsuleComponent.h"
-#include "Components/TimelineComponent.h"
 
 // Sets default values
 ATrampaTroncoHorizontalCPP::ATrampaTroncoHorizontalCPP()
@@ -15,8 +14,8 @@ ATrampaTroncoHorizontalCPP::ATrampaTroncoHorizontalCPP()
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	
-	raiz = CreateDefaultSubobject<USceneComponent>(TEXT("raiz"));
-	SetRootComponent(raiz);
+	raiz = CreateDefaultSubobject<USceneComponent>(TEXT("raiz")); //para rotar el tronco (ya no va mal)
+	SetRootComponent(raiz); 
 
 	meshTronco = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("meshTronco"));
 	meshTronco->SetupAttachment(raiz);

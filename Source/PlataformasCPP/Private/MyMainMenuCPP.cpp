@@ -24,6 +24,10 @@ void AMyMainMenuCPP::BeginPlay()
 			mainMenu->AddToViewport();
 		}
 	}
+	if (IsValid(menuMusic))
+	{
+		UGameplayStatics::PlaySound2D(this, menuMusic);
+	}
 	
 	playerController->bShowMouseCursor = true;
 }

@@ -18,6 +18,9 @@ class PLATAFORMASCPP_API AMyMainMenuCPP : public ALevelScriptActor
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "UI")
 	TSubclassOf<UMainMenuWidgetCPP> mainMenuWidget;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
+    USoundBase* menuMusic;
 
 	virtual void BeginPlay() override;
 };

@@ -58,6 +58,8 @@ void UWinWidgetCPP::OnNextLevelClicked()
 	if (IsValid(gameInstance))
 	{
 		gameInstance->life = 100.f; 
+		gameInstance->diamantes = 0;
+		gameInstance->coleccionable = 0;
 	}
 
 	UGameplayStatics::OpenLevel(this, nextLevelName);

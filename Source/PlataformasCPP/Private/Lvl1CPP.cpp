@@ -54,6 +54,7 @@ void ALvl1CPP::Win(UPrimitiveComponent* overlappedComponent, AActor* otherActor,
 		}
 	}
 	prota->DisableInput(playerController);
+	prota->horizontal = 0.0f;
 	
 	if (IsValid(playerController)) // Set Show Mouse Cursor
 	{

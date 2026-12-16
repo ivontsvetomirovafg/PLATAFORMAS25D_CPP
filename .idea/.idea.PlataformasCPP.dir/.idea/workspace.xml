@@ -16,12 +16,22 @@
     <list default="true" id="6d5193c9-4761-4713-bbc9-c914be9b1d0d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.PlataformasCPP.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PlataformasCPP.dir/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/BluprintCPP/CharacterCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluprintCPP/CharacterCPP.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/UI/CPP/GameplayUICPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/UI/CPP/GameplayUICPP.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/Enemy2CPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/Enemy2CPP.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/EnemyCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/EnemyCPP.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MyCharacterCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MyCharacterCPP.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/Enemy2CPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/Enemy2CPP.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/MyCharacterCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/MyCharacterCPP.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/BluprintCPP/SpawnAttackCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluprintCPP/SpawnAttackCPP.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/BluprintCPP/TrampaTroncoHorizCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluprintCPP/TrampaTroncoHorizCPP.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/BluprintCPP/TroncosRodantesCPP.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BluprintCPP/TroncosRodantesCPP.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Lvl/Lvl1.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Lvl/Lvl1.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Lvl/Lvl2.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Lvl/Lvl2.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Lvl/MainMenuu.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Lvl/MainMenuu.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/Lvl1CPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/Lvl1CPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/Lvl2CPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/Lvl2CPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MyMainMenuCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/MyMainMenuCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/PlataformaCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/PlataformaCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TrampaTroncoCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TrampaTroncoCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TrampaTroncoHorizontalCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TrampaTroncoHorizontalCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TriggerCambioCamCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TriggerCambioCamCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TroncosHorizontalCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/TroncosHorizontalCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Private/WinWidgetCPP.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Private/WinWidgetCPP.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/PlataformasCPP/Public/MyMainMenuCPP.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PlataformasCPP/Public/MyMainMenuCPP.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,23 +59,23 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0000000004591554" />
-      <entry key="M5" value="1.0046882038526028" />
-      <entry key="M10" value="2.126641955013833" />
-      <entry key="M15" value="8.25490643581356" />
-      <entry key="M30" value="49.86149435338097" />
-      <entry key="H1" value="132.20334653635874" />
-      <entry key="H2" value="222.58914066627133" />
-      <entry key="H4" value="304.5668489318153" />
-      <entry key="D1" value="447.29404186282187" />
-      <entry key="W1" value="489.18306692275354" />
+      <entry key="MS100" value="1.1398578868179707" />
+      <entry key="MS500" value="3.2788452693994397" />
+      <entry key="S2" value="6.858892752158749" />
+      <entry key="S5" value="9.64788517305169" />
+      <entry key="S10" value="12.067616931517417" />
+      <entry key="S30" value="14.923810944343861" />
+      <entry key="S60" value="15.89385380021923" />
+      <entry key="M2" value="16.428736719482565" />
+      <entry key="M5" value="16.95024906430603" />
+      <entry key="M10" value="19.30784038209534" />
+      <entry key="M15" value="23.434590992960395" />
+      <entry key="M30" value="44.70658291815704" />
+      <entry key="H1" value="107.86078441338411" />
+      <entry key="H2" value="208.00296387631377" />
+      <entry key="H4" value="313.9997008903632" />
+      <entry key="D1" value="501.89294340034144" />
+      <entry key="W1" value="556.7618349860267" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -74,36 +84,36 @@
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
       <entry key="S30" value="0.0" />
-      <entry key="S60" value="2.9394031929406393E-196" />
-      <entry key="M2" value="1.714468905805357E-98" />
-      <entry key="M5" value="7.83904841634837E-40" />
-      <entry key="M10" value="2.9136656067602735E-20" />
-      <entry key="M15" value="1.0673532008417329E-13" />
-      <entry key="M30" value="5.830144673807686E-7" />
-      <entry key="H1" value="0.002085269291245053" />
-      <entry key="H2" value="0.14450739025109008" />
-      <entry key="H4" value="1.246636179877649" />
-      <entry key="D1" value="7.640444316270106" />
-      <entry key="W1" value="10.441574480830434" />
+      <entry key="S60" value="2.784371723605372E-216" />
+      <entry key="M2" value="1.668643801606769E-108" />
+      <entry key="M5" value="7.75455637136596E-44" />
+      <entry key="M10" value="2.8979208052433758E-22" />
+      <entry key="M15" value="4.936350935434763E-15" />
+      <entry key="M30" value="1.2538000040948132E-7" />
+      <entry key="H1" value="9.670225804335146E-4" />
+      <entry key="H2" value="0.098407294436906" />
+      <entry key="H4" value="1.0287464361740692" />
+      <entry key="D1" value="7.399687588585948" />
+      <entry key="W1" value="10.39392381426973" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.3895822898302499" />
-      <entry key="MS500" value="0.8281706613345456" />
-      <entry key="S2" value="0.9539595505475581" />
-      <entry key="S5" value="0.9813230141673538" />
-      <entry key="S10" value="0.9906174913493875" />
-      <entry key="S30" value="0.9968626645361153" />
-      <entry key="S60" value="0.9984300999750134" />
-      <entry key="M2" value="0.9992147421313168" />
-      <entry key="M5" value="1.0043739116839634" />
-      <entry key="M10" value="2.126466690715541" />
-      <entry key="M15" value="8.254703001265591" />
-      <entry key="M30" value="49.86097174538608" />
-      <entry key="H1" value="132.204612189389" />
-      <entry key="H2" value="222.73271602759039" />
-      <entry key="H4" value="305.81233929581015" />
-      <entry key="D1" value="454.93381238435745" />
-      <entry key="W1" value="499.6245171194109" />
+      <entry key="MS100" value="1.093257225890139" />
+      <entry key="MS500" value="3.245561635173806" />
+      <entry key="S2" value="6.839361746414735" />
+      <entry key="S5" value="9.635912004180259" />
+      <entry key="S10" value="12.0594786960152" />
+      <entry key="S30" value="14.920182700121966" />
+      <entry key="S60" value="15.891879025625892" />
+      <entry key="M2" value="16.42770460815086" />
+      <entry key="M5" value="16.94981227636534" />
+      <entry key="M10" value="19.307546303956872" />
+      <entry key="M15" value="23.434313141633584" />
+      <entry key="M30" value="44.706241539732964" />
+      <entry key="H1" value="107.86120769722436" />
+      <entry key="H2" value="208.10063643326808" />
+      <entry key="H4" value="315.0274461683168" />
+      <entry key="D1" value="509.2919682744869" />
+      <entry key="W1" value="567.1556336099154" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
